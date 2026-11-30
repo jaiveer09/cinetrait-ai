@@ -1,6 +1,13 @@
+# Secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Python
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -8,12 +15,43 @@ __pycache__/
 .ruff_cache/
 .venv/
 venv/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+.eggs/
+*.egg-info/
+.python-version
+
+# Node and frontend
 node_modules/
 dist/
+build/
+.vite/
+.turbo/
+.parcel-cache/
+.cache/
+*.tsbuildinfo
 coverage/
+.nyc_output/
+.next/
+out/
+
+# Tests and performance
 playwright-report/
 test-results/
 blob-report/
-.idea/
-*.log
 k6-results/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Editors, OS, and sync noise
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+~$*
+*.log

@@ -11,7 +11,7 @@ Phase 0 — project initialization. Decisions are recorded in this repository. A
 - Product vision, V1.0 scope, and version boundaries are approved.
 - The name CineTrait AI is finalized. Naming risks were accepted. See [ADR-0001](../decisions/0001-project-name.md).
 - Movie-data boundary, scoring method, stack, and catalog strategy are recorded in the decision log.
-- Documentation, Cursor rules, and this local Git repository exist at `C:\dev\cinetrait-ai`.
+- Documentation, Cursor rules, and this local Git repository live at `C:\Users\jaive\OneDrive\Desktop\Career Development\CineTrait-AI`.
 - Cursor CLI commit and pull-request attribution are set to off in the user CLI config.
 
 ## Not done

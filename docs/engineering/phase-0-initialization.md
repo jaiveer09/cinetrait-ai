@@ -4,7 +4,7 @@ Updated: 30 November 2026.
 
 ## Completed in the local repository
 
-- Project folder created outside OneDrive at `C:\dev\cinetrait-ai`.
+- The repository lives at `C:\Users\jaive\OneDrive\Desktop\Career Development\CineTrait-AI`. See [ADR-0006](../decisions/0006-project-location.md).
 - Decision log, product documents, scoring spec, rubric, test strategy, and security notes written.
 - Cursor project rules added.
 - Cursor CLI attribution flags set to false in the user CLI config.

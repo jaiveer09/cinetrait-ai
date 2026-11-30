@@ -9,5 +9,6 @@ Accepted decisions for CineTrait AI. New information gets a new record. An accep
 | [0003](0003-compatibility-scoring.md) | Weighted closeness to the selected film’s trait level | Accepted 30 November 2026 |
 | [0004](0004-technology-stack.md) | Preliminary stack, with vendors deferred | Accepted 30 November 2026 |
 | [0005](0005-catalog-and-attributes.md) | Incremental catalog and reviewed trait annotations | Accepted 30 November 2026 |
+| [0006](0006-project-location.md) | Repository lives in the Career Development folder | Accepted 30 November 2026 |
 
 Naming is closed. Do not open a new naming study unless the product owner decides to make the application commercial.

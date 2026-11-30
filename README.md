@@ -26,7 +26,7 @@ Future work should recover context from the documents, in this order:
 | Category | Cinematic Intelligence Platform |
 | Flagship | Movie DNA Mixer |
 | License to operate | Personal, non-commercial portfolio |
-| Location | `C:\dev\cinetrait-ai` |
+| Location | `C:\Users\jaive\OneDrive\Desktop\Career Development\CineTrait-AI` |
 
 The name is finalized. Naming risks were reviewed and accepted. See [ADR-0001](docs/decisions/0001-project-name.md).
 
