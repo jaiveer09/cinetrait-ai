@@ -4,7 +4,7 @@ Updated: 30 November 2026.
 
 ## Phase
 
-Phase 0 — project initialization. Decisions are recorded in this repository. Application implementation has not started.
+V1.0 implementation has started at the scoring function. [DAT-77](https://linear.app/data-leakage-project/issue/DAT-77/cm-001-implement-the-deterministic-scoring-function) is in progress pending a separate acceptance review.
 
 ## Done
 
@@ -13,15 +13,16 @@ Phase 0 — project initialization. Decisions are recorded in this repository. A
 - Movie-data boundary, scoring method, stack, and catalog strategy are recorded in the decision log.
 - Documentation, Cursor rules, and this local Git repository live at `C:\Users\jaive\OneDrive\Desktop\Career Development\CineTrait-AI`.
 - The public GitHub repository is https://github.com/jaiveer09/cinetrait-ai.
-- Linear project: https://linear.app/data-leakage-project/project/cinetrait-ai-768ceeebb198. Issues DAT-71 through DAT-99. The next implementation issue is [DAT-77](https://linear.app/data-leakage-project/issue/DAT-77/cm-001-implement-the-deterministic-scoring-function).
+- Linear project: https://linear.app/data-leakage-project/project/cinetrait-ai-768ceeebb198. Issues DAT-71 through DAT-99.
+- The pure scoring function is in `cinetrait/scoring.py`. Synthetic tests in `tests/test_scoring.py` were run on 30 November 2026: `.venv\Scripts\python -m pytest -q` reported 20 passed. This pass does not accept the issue.
 - Cursor CLI commit and pull-request attribution are set to off in the user CLI config.
 
 ## Not done
 
-- GitHub remote and push. GitHub CLI is not installed, and the configured commit email has not been checked against the GitHub account.
+- Acceptance review of DAT-77. The implementation pass does not close the issue.
+- Team statuses In Review and QA / Testing. Linear has Backlog, Todo, In Progress, Done, and Canceled. The GitHub App for Linear is not installed.
 - The Cursor desktop attribution toggle has not been confirmed. The supported file change is the CLI config. Commits are still inspected for attribution trailers.
-- Linear project and issue import.
-- Application code, dependencies, containers, and CI.
+- The attribute seed, mixer prototype, web application, database, containers, and CI.
 - TMDB clarification message. A draft lives in [ADR-0002](../decisions/0002-movie-data-boundary.md). It has not been sent.
 - Rubric review by the product owner. Anchors in the rubric are the starting version for the first annotation pass.
 
@@ -45,4 +46,4 @@ Testing, documentation, security, and defect records continue through every step
 
 ## Next recommended task
 
-Finish the GitHub remote, then implement the scoring function against synthetic fixtures. Real-film trait scores stay in draft until the product owner reviews them.
+Review DAT-77 separately from the implementation pass. The following product task is [DAT-78](https://linear.app/data-leakage-project/issue/DAT-78/cm-005-attribute-rubric-and-20-30-film-seed), the attribute rubric and 20–30 film seed. Real-film trait scores stay in draft until the product owner reviews them.

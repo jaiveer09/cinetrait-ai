@@ -1,6 +1,6 @@
 # Defect log
 
-No defects are recorded. Implementation has not started.
+No defects are recorded.
 
 | ID | Date | Summary | Severity | Status | Resolution |
 | --- | --- | --- | --- | --- | --- |
