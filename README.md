@@ -15,6 +15,7 @@ Future work should recover context from the documents, in this order:
 3. [Product requirements](docs/product/prd.md)
 4. [Scoring specification](docs/ai/scoring-spec.md)
 5. [Initialization plan](docs/engineering/phase-0-initialization.md)
+6. [Agent Skills](docs/engineering/agent-skills.md)
 
 ## Identity
 

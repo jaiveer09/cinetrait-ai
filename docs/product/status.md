@@ -16,10 +16,12 @@ V1.0 implementation has started at the scoring function. [DAT-77](https://linear
 - Linear project: https://linear.app/data-leakage-project/project/cinetrait-ai-768ceeebb198. Issues DAT-71 through DAT-99.
 - The pure scoring function is in `cinetrait/scoring.py`. Synthetic tests in `tests/test_scoring.py` were run on 30 November 2026: `.venv\Scripts\python -m pytest -q` reported 20 passed. This pass does not accept the issue.
 - Cursor CLI commit and pull-request attribution are set to off in the user CLI config.
+- Twelve project Agent Skills are in `.cursor/skills/`. Usage is in [the skill guide](../engineering/agent-skills.md). [DAT-100](https://linear.app/data-leakage-project/issue/DAT-100/set-up-project-agent-skills-for-the-twelve-roles) tracks the setup and is not accepted by the implementation pass.
 
 ## Not done
 
 - Acceptance review of DAT-77. The implementation pass does not close the issue.
+- Acceptance review of the Agent Skills setup on DAT-100.
 - Team statuses In Review and QA / Testing. Linear has Backlog, Todo, In Progress, Done, and Canceled. The GitHub App for Linear is not installed.
 - The Cursor desktop attribution toggle has not been confirmed. The supported file change is the CLI config. Commits are still inspected for attribution trailers.
 - The attribute seed, mixer prototype, web application, database, containers, and CI.
