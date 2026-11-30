@@ -1,0 +1,13 @@
+# Decision log
+
+Accepted decisions for CineTrait AI. New information gets a new record. An accepted record stays as the history of what was decided.
+
+| Record | Decision | Status |
+| --- | --- | --- |
+| [0001](0001-project-name.md) | Product name is CineTrait AI | Accepted 30 November 2026 |
+| [0002](0002-movie-data-boundary.md) | Original local data for the first scorer; no TMDB until written permission | Accepted 30 November 2026 |
+| [0003](0003-compatibility-scoring.md) | Weighted closeness to the selected film’s trait level | Accepted 30 November 2026 |
+| [0004](0004-technology-stack.md) | Preliminary stack, with vendors deferred | Accepted 30 November 2026 |
+| [0005](0005-catalog-and-attributes.md) | Incremental catalog and reviewed trait annotations | Accepted 30 November 2026 |
+
+Naming is closed. Do not open a new naming study unless the product owner decides to make the application commercial.

@@ -1,0 +1,37 @@
+# CineTrait AI
+
+Beyond genres. Beyond recommendations.
+
+CineTrait AI is a personal, non-commercial portfolio project: a cinematic intelligence platform for understanding taste, mixing specific traits from known films, and explaining why a catalog title matches.
+
+This repository is in Phase 0. It holds decisions, standards, and project context. Application code has not been started.
+
+## Read this first
+
+Future work should recover context from the documents, in this order:
+
+1. [Project status](docs/product/status.md)
+2. [Decision log](docs/decisions/README.md)
+3. [Product requirements](docs/product/prd.md)
+4. [Scoring specification](docs/ai/scoring-spec.md)
+5. [Initialization plan](docs/engineering/phase-0-initialization.md)
+
+## Identity
+
+| Item | Value |
+| --- | --- |
+| Product name | CineTrait AI |
+| Repository name | cinetrait-ai |
+| Tagline | Beyond genres. Beyond recommendations. |
+| Category | Cinematic Intelligence Platform |
+| Flagship | Movie DNA Mixer |
+| License to operate | Personal, non-commercial portfolio |
+| Location | `C:\dev\cinetrait-ai` |
+
+The name is finalized. Naming risks were reviewed and accepted. See [ADR-0001](docs/decisions/0001-project-name.md).
+
+## Current boundary
+
+V1.0 features are CM-001 through CM-013. V1.1 and V1.2 stay out of implementation until the product owner approves them.
+
+Movie recommendations for the first scoring work come from original local data. External movie APIs, including TMDB, stay unused until written permission covers the intended use.

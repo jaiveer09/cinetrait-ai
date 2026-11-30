@@ -1,0 +1,14 @@
+---
+description: Deterministic scoring and movie-data limits
+alwaysApply: true
+---
+
+# AI and movie data
+
+- Compute compatibility with the formula in `docs/ai/scoring-spec.md`.
+- Leave unselected traits out of the score. Apply hard constraints before ranking.
+- Recommend only catalog titles. Label uncertainty and unsupported claims.
+- Do not describe the score as a probability of enjoyment.
+- Do not call TMDB or embed, train on, or evaluate with TMDB content until ADR-0002 is superseded by written permission.
+- Synthetic fixtures prove the formula. Draft annotations of real films are not facts.
+- A model may explain a stored result or draft a reviewable annotation. It does not invent the percentage.

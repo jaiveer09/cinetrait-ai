@@ -1,0 +1,17 @@
+---
+description: Git identity and a ban on AI commit attribution
+alwaysApply: true
+---
+
+# Git attribution
+
+Use the existing Git identity. Do not change `user.name` or `user.email`.
+
+On this machine the identity is `jaiveer09` and `jaiveerkapadia18@gmail.com`. Confirm it still matches before committing.
+
+- Do not add an AI author, committer, co-author, `Co-authored-by` trailer, or `Made-with: Cursor` trailer.
+- Do not add an AI tool as a collaborator.
+- Do not rewrite history to change attribution.
+- Do not force-push or skip hooks unless the product owner explicitly approves.
+- After a commit, check `git log -1`. If an AI trailer is present, stop and ask before rewriting the commit.
+- Commit messages explain why, in plain technical language.

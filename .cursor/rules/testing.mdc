@@ -1,0 +1,13 @@
+---
+description: Test evidence and defect recording
+alwaysApply: true
+---
+
+# Testing
+
+- Cover positive, negative, boundary, and edge cases for the scoring function.
+- A result counts only after the command runs. Report the command and the outcome.
+- Keep formula tests on synthetic data, separate from catalog review.
+- Record defects in `docs/qa/defects.md` with a retest before closing them.
+- Implementation and acceptance review stay separate: writing the change is not the same pass as declaring it accepted.
+- Update `docs/qa/traceability.md` when a planned test is added or run.

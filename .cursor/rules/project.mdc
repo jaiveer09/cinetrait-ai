@@ -1,0 +1,17 @@
+---
+description: CineTrait AI product context, scope, and approval boundaries
+alwaysApply: true
+---
+
+# CineTrait AI
+
+Personal, non-commercial portfolio. Name and tagline are finalized: CineTrait AI, “Beyond genres. Beyond recommendations.” Repository: `cinetrait-ai`. Do not research or propose other names.
+
+Read `docs/product/status.md` and `docs/decisions/README.md` before changing scope.
+
+- Implement only V1.0 (CM-001–CM-013) unless the product owner approves a later version.
+- Explain important decisions in the reply and record lasting ones in `docs/decisions/`.
+- Ask before architectural changes, paid services, public release, destructive Git, or scope changes.
+- After an approved task, carry out the ordinary edit, test, commit, and push steps yourself.
+- Never commit secrets. Never invent test results, metrics, or finished work.
+- Recommendations come from the verified catalog. Scores follow `docs/ai/scoring-spec.md`.
