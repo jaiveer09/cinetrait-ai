@@ -4,7 +4,7 @@ Beyond genres. Beyond recommendations.
 
 CineTrait AI is a personal, non-commercial portfolio project: a cinematic intelligence platform for understanding taste, mixing specific traits from known films, and explaining why a catalog title matches.
 
-The first implementation slice is the deterministic scoring function in `cinetrait/scoring.py`. Decisions and standards remain the source of product context.
+The deterministic scoring function is in `cinetrait/scoring.py`. The local seed of film titles and years is in `cinetrait/data/seed.json`, validated by `cinetrait/catalog.py`. Trait levels are not filled yet. Decisions and standards remain the source of product context.
 
 ## Read this first
 
@@ -35,7 +35,7 @@ The name is finalized. Naming risks were reviewed and accepted. See [ADR-0001](d
 
 V1.0 features are CM-001 through CM-013. V1.1 and V1.2 stay out of implementation until the product owner approves them.
 
-Movie recommendations for the first scoring work come from original local data. External movie APIs, including TMDB, stay unused until written permission covers the intended use.
+Movie recommendations for the first scoring work come from original local data. External movie APIs, including TMDB, stay unused until written permission covers the intended use. The seed catalog spec is [docs/ai/seed-catalog.md](docs/ai/seed-catalog.md).
 
 ## Scoring tests
 
@@ -47,4 +47,4 @@ py -3 -m venv .venv
 .venv\Scripts\python -m pytest -q
 ```
 
-The last run, on 30 November 2026, reported 20 passed. That run is recorded in [traceability](docs/qa/traceability.md). It is not the acceptance review.
+The last run, on 7 December 2026, used `.venv/bin/python -m pytest -q` and reported 50 passed. The 30 November 2026 run reported 20 passed. Both runs are recorded in [traceability](docs/qa/traceability.md). Neither run is the acceptance review.

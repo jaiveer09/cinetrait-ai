@@ -1,0 +1,31 @@
+{
+  "rubric_version": "0.1",
+  "films": [
+    {"id": "the-general", "title": "The General", "year": 1926, "annotations": []},
+    {"id": "modern-times", "title": "Modern Times", "year": 1936, "annotations": []},
+    {"id": "the-wizard-of-oz", "title": "The Wizard of Oz", "year": 1939, "annotations": []},
+    {"id": "citizen-kane", "title": "Citizen Kane", "year": 1941, "annotations": []},
+    {"id": "casablanca", "title": "Casablanca", "year": 1942, "annotations": []},
+    {"id": "the-third-man", "title": "The Third Man", "year": 1949, "annotations": []},
+    {"id": "all-about-eve", "title": "All About Eve", "year": 1950, "annotations": []},
+    {"id": "sunset-boulevard", "title": "Sunset Boulevard", "year": 1950, "annotations": []},
+    {"id": "singin-in-the-rain", "title": "Singin' in the Rain", "year": 1952, "annotations": []},
+    {"id": "rear-window", "title": "Rear Window", "year": 1954, "annotations": []},
+    {"id": "12-angry-men", "title": "12 Angry Men", "year": 1957, "annotations": []},
+    {"id": "vertigo", "title": "Vertigo", "year": 1958, "annotations": []},
+    {"id": "north-by-northwest", "title": "North by Northwest", "year": 1959, "annotations": []},
+    {"id": "some-like-it-hot", "title": "Some Like It Hot", "year": 1959, "annotations": []},
+    {"id": "psycho", "title": "Psycho", "year": 1960, "annotations": []},
+    {"id": "the-apartment", "title": "The Apartment", "year": 1960, "annotations": []},
+    {"id": "lawrence-of-arabia", "title": "Lawrence of Arabia", "year": 1962, "annotations": []},
+    {"id": "dr-strangelove", "title": "Dr. Strangelove", "year": 1964, "annotations": []},
+    {"id": "the-sound-of-music", "title": "The Sound of Music", "year": 1965, "annotations": []},
+    {"id": "2001-a-space-odyssey", "title": "2001: A Space Odyssey", "year": 1968, "annotations": []},
+    {"id": "the-godfather", "title": "The Godfather", "year": 1972, "annotations": []},
+    {"id": "chinatown", "title": "Chinatown", "year": 1974, "annotations": []},
+    {"id": "the-godfather-part-ii", "title": "The Godfather Part II", "year": 1974, "annotations": []},
+    {"id": "moonlight", "title": "Moonlight", "year": 2016, "annotations": []},
+    {"id": "get-out", "title": "Get Out", "year": 2017, "annotations": []},
+    {"id": "lady-bird", "title": "Lady Bird", "year": 2017, "annotations": []}
+  ]
+}

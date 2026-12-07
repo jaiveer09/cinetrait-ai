@@ -61,6 +61,8 @@ The primary control is retrieval from the catalog. Checks also cover duplicate t
 
 Enrichment adds original trait annotations under [ADR-0005](../decisions/0005-catalog-and-attributes.md). It does not import a third-party plot corpus. An external metadata provider requires its own decision after permission is established.
 
+The first slice is the local seed of titles and years and the annotation validator in [the seed catalog spec](../ai/seed-catalog.md). That file does not yet contain trait levels.
+
 ### CM-006 Post-Watch Intelligence
 
 The viewer writes natural-language feedback. The system proposes structured trait changes. The profile updates only after the viewer confirms the proposal.

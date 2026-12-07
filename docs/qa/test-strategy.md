@@ -23,6 +23,15 @@ Testing starts with the first function, not after the UI exists.
 
 Formula tests use synthetic films. Catalog reviews use real titles and stay labeled draft or reviewed. A passing formula test does not validate a draft annotation.
 
+## Catalog seed
+
+Catalog tests live in `tests/test_seed_catalog.py`. They do not assert a real film's trait level.
+
+- Positive: the default seed loads 20 to 30 identity rows, and a synthetic reviewed row ranks through the scoring module.
+- Negative: a level outside 0 through 5, an unknown trait, a plot field, and an unknown id are rejected.
+- Boundary: levels 0 and 5, release year 1888 and the current year, and rationale length 1 and 400.
+- Edge: an empty annotation list, a partial trait set, low confidence, and rationale text that must not change the score.
+
 ## Evidence
 
 A test counts only after the command has been run in this environment. The report includes the command and the result. A test that was not run is listed as not run.

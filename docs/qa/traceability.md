@@ -1,6 +1,10 @@
 # Traceability
 
-The scoring tests below were written and run on 30 November 2026. That run is not an acceptance review. Command: `.venv\Scripts\python -m pytest -q` with Python 3.11.1 and pytest 9.2.0. Result: 20 passed.
+The scoring tests below were written and run on 30 November 2026. Command: `.venv\Scripts\python -m pytest -q` with Python 3.11.1 and pytest 9.2.0. Result: 20 passed.
+
+The full suite was run again on 7 December 2026 after the seed catalog was added. Command: `.venv/bin/python -m pytest -q` with Python 3.12.3 and pytest 9.2.0. Result: 50 passed. Neither run is an acceptance review.
+
+A separate agent pass on 7 December 2026 reran that command against commit `f2dd391` and again observed 50 passed. It found no defects. That pass is not human acceptance and does not close the issue.
 
 | Feature | Decision | Test | Status |
 | --- | --- | --- | --- |
@@ -14,6 +18,17 @@ The scoring tests below were written and run on 30 November 2026. That run is no
 | CM-001 | Scoring spec, caller-supplied catalog flag | `tests/test_scoring.py::test_title_outside_the_catalog_is_not_ranked` | Run; acceptance review open |
 | CM-003 | PRD | Explanation cites stored fields only | Not written |
 | CM-004 | PRD | Unknown title is rejected by the trust engine | Not written |
-| CM-005 | ADR-0002, ADR-0005 | Seed file rejects a level outside 0–5 | Not written |
+| CM-005 | ADR-0002, ADR-0005 | `tests/test_seed_catalog.py::test_level_outside_0_through_5_is_rejected` | Run 7 December 2026; acceptance review open |
+| CM-005 | ADR-0002, ADR-0005 | `tests/test_seed_catalog.py::test_default_seed_identity_is_titles_and_years_only` | Run 7 December 2026; acceptance review open |
+| CM-005 | ADR-0002 | `tests/test_seed_catalog.py::test_default_seed_file_has_no_third_party_text` | Run 7 December 2026; acceptance review open |
+| CM-005 | ADR-0005 | `tests/test_seed_catalog.py::test_non_integer_level_is_rejected` | Run 7 December 2026; acceptance review open |
+| CM-005 | ADR-0005 | `tests/test_seed_catalog.py::test_partial_trait_set_is_rejected` | Run 7 December 2026; acceptance review open |
+| CM-005 | ADR-0005 | `tests/test_seed_catalog.py::test_draft_annotation_does_not_rank` | Run 7 December 2026; acceptance review open |
+| CM-005 | ADR-0003, ADR-0005 | `tests/test_seed_catalog.py::test_reviewed_observation_uses_the_scoring_module` | Run 7 December 2026; acceptance review open |
+| CM-005 | ADR-0005, scoring spec | `tests/test_seed_catalog.py::test_low_confidence_reviewed_observation_is_insufficient_data` | Run 7 December 2026; acceptance review open |
+| CM-005 | Security review | `tests/test_seed_catalog.py::test_rationale_text_does_not_change_the_score` | Run 7 December 2026; acceptance review open |
+| CM-005 | ADR-0005 | `tests/test_seed_catalog.py::test_unknown_film_is_rejected` | Run 7 December 2026; acceptance review open |
+
+The other cases in `tests/test_seed_catalog.py` ran in the same 7 December command: boundary levels, unknown and duplicate traits, rationale length, unexpected text fields, duplicate films, year bounds, llm-assisted status, malformed files, and rubric order. Acceptance review is open for those too.
 
 V1.1 and V1.2 rows are omitted until those versions are approved for work.
