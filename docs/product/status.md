@@ -22,7 +22,7 @@ The CM-005 seed catalog is implemented and waiting for a separate acceptance rev
 ## Not done
 
 - Product-owner trait drafts for the 26-film seed. Rubric 0.1 is still the starting rubric. A model must not fill those levels before the product owner reviews at least 10 films.
-- Acceptance review of the seed catalog.
+- Human acceptance of the seed catalog. A separate agent pass reran the suite on commit `f2dd391` and filed no defects. That pass does not close the issue.
 - Acceptance review of DAT-77. The implementation pass does not close the issue.
 - Acceptance review of the Agent Skills setup on DAT-100.
 - Team statuses In Review and QA / Testing. Linear has Backlog, Todo, In Progress, Done, and Canceled. The GitHub App for Linear is not installed.

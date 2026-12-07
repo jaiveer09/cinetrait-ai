@@ -50,6 +50,8 @@ An `llm-assisted` value may become `reviewed` after a person reviews it. The met
 8. The committed seed has no trait levels. Formula tests do not use it as an oracle.
 9. The existing scoring tests pass in the same pytest run.
 
+A separate agent pass on 7 December 2026 reran `.venv/bin/python -m pytest -q` against commit `f2dd391` and observed 50 passed. It filed no defects. That pass is not human acceptance.
+
 Boundary cases covered with synthetic films: levels 0 and 5, release year 1888 and the current year, and rationale length 1 and 400.
 
 ## Persistence

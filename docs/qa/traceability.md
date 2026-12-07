@@ -4,6 +4,8 @@ The scoring tests below were written and run on 30 November 2026. Command: `.ven
 
 The full suite was run again on 7 December 2026 after the seed catalog was added. Command: `.venv/bin/python -m pytest -q` with Python 3.12.3 and pytest 9.2.0. Result: 50 passed. Neither run is an acceptance review.
 
+A separate agent pass on 7 December 2026 reran that command against commit `f2dd391` and again observed 50 passed. It found no defects. That pass is not human acceptance and does not close the issue.
+
 | Feature | Decision | Test | Status |
 | --- | --- | --- | --- |
 | CM-001 | ADR-0003, scoring spec | `tests/test_scoring.py::test_synthetic_fixture_returns_440_500_and_88` | Run; acceptance review open |
