@@ -15,6 +15,8 @@ deterministic scorer  ----> explanation layer
 trust checks and uncertainty labels
 ```
 
+Until a task needs PostgreSQL, catalog rows live in `cinetrait/data/seed.json` and are validated by `cinetrait/catalog.py`. The loader rejects an illegal trait record. It does not calculate a compatibility score.
+
 - The scorer reads stored levels. It does not call a language model.
 - The explanation layer may use a model later. Its claims must point at stored fields.
 - The catalog is the only source of recommended titles.
