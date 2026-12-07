@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineTrait AI — Movie DNA Mixer</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #f7f4ef; color: #1a1a1a; font-family: Georgia, "Times New Roman", serif; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: 1.8rem; line-height: 1.2; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.15rem; margin: 1.75rem 0 0.4rem; }
+    p, li { line-height: 1.45; }
+    .tagline { margin-top: 0; }
+    form { margin-top: 1.25rem; }
+    fieldset { border: 1px solid #8a8175; margin: 0 0 1rem; padding: 0.75rem 1rem 1rem; }
+    legend { padding: 0 0.35rem; }
+    label { display: block; margin: 0.55rem 0 0.15rem; }
+    select, input, button { font: inherit; color: inherit; }
+    select, input { background: #fff; border: 1px solid #1a1a1a; padding: 0.35rem 0.45rem; }
+    .choice { display: grid; grid-template-columns: 1.4fr 1.4fr 0.6fr; gap: 0.5rem; margin-top: 0.75rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    button { background: #1a1a1a; color: #f7f4ef; border: 0; padding: 0.5rem 0.8rem; cursor: pointer; }
+    button.secondary { background: #fff; color: #1a1a1a; border: 1px solid #1a1a1a; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.35rem; border-bottom: 1px solid #c9c1b6; }
+    .error { border: 1px solid #1a1a1a; padding: 0.6rem 0.75rem; }
+    .empty { margin: 0.2rem 0 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Movie DNA Mixer</h1>
+    <p class="tagline">Beyond genres. Beyond recommendations.</p>
+    <p id="notice">The compatibility score is a weighted match to the selected trait levels on rubric 0.1. It is not a probability of enjoyment.</p>
+
+    <form id="mix-form">
+      <fieldset>
+        <legend>Catalog</legend>
+        <label><input type="radio" name="catalog" value="synthetic" checked> Synthetic fixtures</label>
+        <label><input type="radio" name="catalog" value="seed"> Project seed (titles and years only)</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Selected traits</legend>
+        <div id="choices"></div>
+        <div class="actions">
+          <button type="button" class="secondary" id="add-trait">Add trait</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Runtime limit</legend>
+        <label for="minimum-minutes">Minimum minutes</label>
+        <input id="minimum-minutes" name="minimum_minutes" inputmode="numeric" autocomplete="off">
+        <label for="maximum-minutes">Maximum minutes</label>
+        <input id="maximum-minutes" name="maximum_minutes" inputmode="numeric" autocomplete="off">
+        <p>Leave both empty to set no runtime limit. A title outside the limit is removed before ranking.</p>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit">Run mix</button>
+        <button type="button" class="secondary" id="spec-demo">Run the specification demo</button>
+        <button type="button" class="secondary" id="seed-demo">Show the project seed</button>
+      </div>
+    </form>
+
+    <p id="error" class="error" hidden></p>
+
+    <h2>Ranked</h2>
+    <div id="ranked"></div>
+    <h2>Removed by a constraint</h2>
+    <div id="removed"></div>
+    <h2>Insufficient data</h2>
+    <div id="insufficient"></div>
+  </main>
+  <script>
+    const traits = [];
+    const filmsByCatalog = { synthetic: [], seed: [] };
+    const choices = document.querySelector("#choices");
+    const errorBox = document.querySelector("#error");
+
+    function selectedCatalog() {
+      const checked = document.querySelector('input[name="catalog"]:checked');
+      return checked ? checked.value : "synthetic";
+    }
+
+    function fillSelect(select, pairs, selectedValue) {
+      select.replaceChildren();
+      pairs.forEach((pair) => {
+        const option = document.createElement("option");
+        option.value = pair.value;
+        option.textContent = pair.label;
+        option.selected = pair.value === selectedValue;
+        select.append(option);
+      });
+    }
+
+    function addChoice(choice) {
+      const row = document.createElement("div");
+      row.className = "choice";
+      const traitLabel = document.createElement("label");
+      traitLabel.textContent = "Trait";
+      const traitSelect = document.createElement("select");
+      traitSelect.className = "trait";
+      fillSelect(
+        traitSelect,
+        traits.map((trait) => ({ value: trait, label: trait })),
+        choice.trait,
+      );
+      traitLabel.append(traitSelect);
+
+      const filmLabel = document.createElement("label");
+      filmLabel.textContent = "From film";
+      const filmSelect = document.createElement("select");
+      filmSelect.className = "film";
+      const films = filmsByCatalog[selectedCatalog()] || [];
+      fillSelect(
+        filmSelect,
+        films.map((film) => ({ value: film.id, label: film.title })),
+        choice.source_film_id,
+      );
+      filmLabel.append(filmSelect);
+
+      const weightLabel = document.createElement("label");
+      weightLabel.textContent = "Weight";
+      const weight = document.createElement("input");
+      weight.className = "weight";
+      weight.inputMode = "numeric";
+      weight.value = String(choice.weight);
+      weightLabel.append(weight);
+
+      row.append(traitLabel, filmLabel, weightLabel);
+      choices.append(row);
+    }
+
+    function refreshFilmOptions() {
+      const films = filmsByCatalog[selectedCatalog()] || [];
+      document.querySelectorAll(".film").forEach((select) => {
+        const current = select.value;
+        fillSelect(
+          select,
+          films.map((film) => ({ value: film.id, label: film.title })),
+          current,
+        );
+      });
+    }
+
+    async function loadCatalog(name) {
+      const response = await fetch(`/api/catalog?name=${encodeURIComponent(name)}`);
+      if (!response.ok) {
+        throw new Error("The catalog could not be loaded.");
+      }
+      const payload = await response.json();
+      filmsByCatalog[name] = payload.films;
+      if (traits.length === 0) {
+        traits.push(...payload.traits);
+      }
+      return payload;
+    }
+
+    function readMinutes(id) {
+      const value = document.querySelector(id).value.trim();
+      if (value === "") {
+        return null;
+      }
+      if (!/^[0-9]+$/.test(value)) {
+        throw new Error("Runtime limits must be whole minutes.");
+      }
+      return Number(value);
+    }
+
+    function formPayload() {
+      const choiceRows = [...choices.querySelectorAll(".choice")].map((row) => ({
+        trait: row.querySelector(".trait").value,
+        source_film_id: row.querySelector(".film").value,
+        weight: Number(row.querySelector(".weight").value),
+      }));
+      return {
+        catalog: selectedCatalog(),
+        choices: choiceRows,
+        minimum_minutes: readMinutes("#minimum-minutes"),
+        maximum_minutes: readMinutes("#maximum-minutes"),
+      };
+    }
+
+    function showError(message) {
+      errorBox.hidden = false;
+      errorBox.textContent = message;
+    }
+
+    function clearError() {
+      errorBox.hidden = true;
+      errorBox.textContent = "";
+    }
+
+    function section(id, rows, emptyText) {
+      const target = document.querySelector(id);
+      target.replaceChildren();
+      if (rows.length === 0) {
+        const paragraph = document.createElement("p");
+        paragraph.className = "empty";
+        paragraph.textContent = emptyText;
+        target.append(paragraph);
+        return;
+      }
+      const table = document.createElement("table");
+      const head = document.createElement("thead");
+      head.innerHTML = "<tr><th>Rank</th><th>Title</th><th>Result</th></tr>";
+      const body = document.createElement("tbody");
+      rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        const rank = document.createElement("td");
+        rank.textContent = row.rank == null ? "—" : String(row.rank);
+        const title = document.createElement("td");
+        title.textContent = `${row.title} (${row.year})`;
+        const result = document.createElement("td");
+        result.textContent = row.statement;
+        tr.append(rank, title, result);
+        body.append(tr);
+      });
+      table.append(head, body);
+      target.append(table);
+    }
+
+    function render(payload) {
+      document.querySelector("#notice").textContent = payload.notice;
+      const rows = payload.rows || [];
+      section("#ranked", rows.filter((row) => row.status === "ranked"), "No title was ranked.");
+      section("#removed", rows.filter((row) => row.status === "excluded"), "No title was removed by a constraint.");
+      section("#insufficient", rows.filter((row) => row.status === "insufficient_data"), "No title was held for insufficient data.");
+    }
+
+    async function postMix(payload) {
+      clearError();
+      const response = await fetch("/api/mix", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const body = await response.json();
+      if (!response.ok) {
+        showError(body.error || "The mix could not be run.");
+        return;
+      }
+      render(body);
+    }
+
+    document.querySelectorAll('input[name="catalog"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        refreshFilmOptions();
+      });
+    });
+
+    document.querySelector("#add-trait").addEventListener("click", () => {
+      const film = (filmsByCatalog[selectedCatalog()] || [])[0];
+      addChoice({ trait: traits[0], source_film_id: film ? film.id : "", weight: 1 });
+    });
+
+    document.querySelector("#mix-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      try {
+        postMix(formPayload());
+      } catch (error) {
+        showError(error.message);
+      }
+    });
+
+    document.querySelector("#spec-demo").addEventListener("click", async () => {
+      clearError();
+      const response = await fetch("/api/demo-request");
+      const payload = await response.json();
+      document.querySelector('input[value="synthetic"]').checked = true;
+      document.querySelector("#minimum-minutes").value = payload.minimum_minutes;
+      document.querySelector("#maximum-minutes").value = payload.maximum_minutes;
+      choices.replaceChildren();
+      payload.choices.forEach((choice) => addChoice(choice));
+      postMix(payload);
+    });
+
+    document.querySelector("#seed-demo").addEventListener("click", async () => {
+      document.querySelector('input[value="seed"]').checked = true;
+      document.querySelector("#minimum-minutes").value = "";
+      document.querySelector("#maximum-minutes").value = "";
+      const payload = {
+        catalog: "seed",
+        choices: [
+          { trait: "narrative complexity", source_film_id: "casablanca", weight: 40 },
+          { trait: "emotional depth", source_film_id: "the-godfather", weight: 35 },
+          { trait: "psychological tension", source_film_id: "psycho", weight: 25 },
+        ],
+        minimum_minutes: null,
+        maximum_minutes: null,
+      };
+      choices.replaceChildren();
+      payload.choices.forEach((choice) => addChoice(choice));
+      postMix(payload);
+    });
+
+    Promise.all([loadCatalog("synthetic"), loadCatalog("seed")]).then(() => {
+      document.querySelector("#spec-demo").click();
+    }).catch((error) => {
+      showError(error.message);
+    });
+  </script>
+</body>
+</html>
