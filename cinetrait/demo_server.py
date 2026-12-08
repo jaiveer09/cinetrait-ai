@@ -122,6 +122,24 @@ def mix_from_payload(payload: Any) -> dict[str, Any]:
                 "reason": row.reason,
                 "statement": row.statement,
                 "draft_preview": row.draft_preview,
+                "contributions": [
+                    {
+                        "trait": item.trait,
+                        "source_film": item.source_film,
+                        "source_level": item.source_level,
+                        "candidate_level": item.candidate_level,
+                        "weight": item.weight,
+                        "trait_match": item.trait_match,
+                        "weighted": item.weighted,
+                        "confidence": item.confidence,
+                        "review_status": item.review_status,
+                        "rationale": item.rationale,
+                        "mismatch": item.mismatch,
+                        "reason": item.reason,
+                    }
+                    for item in row.contributions
+                ],
+                "uncertainty": list(row.uncertainty),
             }
             for row in result.rows
         ],

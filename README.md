@@ -45,7 +45,7 @@ From the repository root, after the scoring-test install:
 .venv/bin/python -m cinetrait.demo_server
 ```
 
-Open http://127.0.0.1:8765/ . The page runs the synthetic three-trait demo. "Show the project seed" lists the 26 films as insufficient data. The process binds to loopback only and does not call a movie API.
+Open http://127.0.0.1:8765/ . The page opens on the project seed and explains each ranked score from the stored trait levels. Draft scores stay labeled. "Run the specification demo" uses synthetic fixtures. The process binds to loopback only and does not call a movie API.
 
 ## Scoring tests
 

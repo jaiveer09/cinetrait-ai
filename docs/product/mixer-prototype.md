@@ -26,7 +26,7 @@ The synthetic titles are fixtures. They are labeled as fixtures. They are not cl
 - An insufficient row says it is not ranked.
 - The page says the score is a weighted match on rubric 0.1 and is not a probability of enjoyment.
 - The page title and header say CineTrait AI. The subtitle is "Mix your movie DNA".
-- A ranked card draws a ring from the display integer the server returned. The page does not divide raw by maximum. The ring is the compatibility score, not a trait level. Pacing and realism are not drawn as bars where a higher value is a better film.
+- A ranked entry shows the display integer from the server as a large numeral. The page does not divide raw by maximum. That numeral is the compatibility score, not a trait level. Pacing and realism are not drawn as bars where a higher value is a better film.
 
 ## Acceptance criteria
 
@@ -44,15 +44,15 @@ The synthetic titles are fixtures. They are labeled as fixtures. They are not cl
 
 | State | What the viewer sees |
 | --- | --- |
-| Ranked | Badge "Ranked", rank, title, year, a ring of the returned display score, and the statement |
-| Removed | Badge "Removed", no score ring, and the removal sentence |
-| Insufficient data | Badge "Not ranked", no score ring, and the not-ranked sentence |
+| Ranked | Program number, title, year, the returned display score as a large numeral, and the statement |
+| Removed | Program dash, stamp "Removed", no score numeral, and the removal sentence |
+| Insufficient data | Program dash, stamp "Not ranked", no score numeral, and the not-ranked sentence |
 | No titles in a group | A sentence that the group is empty |
 | Request rejected | The error text, and the previous groups are left as they were until a later success replaces them |
 
 ## Visual pattern
 
-The local page is the design artifact. It uses a dark field, a gold accent, system serif for the title, and system sans for controls. No font or stylesheet is loaded from a network. Trait choices are chips. Catalog choice is a pair of segments. Results are cards. Below 720 pixels the cards and the film/weight row stack in one column.
+The local page is the design artifact. It is set like a printed repertory program: off-white paper, ink text, one red, a serif for titles, and Courier for labels. No font or stylesheet is loaded from a network. Results are a single ruled list, not a card grid. Draft and mismatch labels are stamp-like. Below 720 pixels the list loses its stagger and the score sits under the title.
 
 ## What this slice does not do
 
@@ -69,7 +69,7 @@ Checks executed:
 - `serve` binds `127.0.0.1` only.
 - A body over 64,000 bytes is rejected. The pytest command covers that case.
 - `catalog` must be `synthetic` or `seed`. An injected title in the JSON does not appear in the result.
-- The page prints `statement`, title, and year from the response. The score ring uses the returned `display` integer. The page does not divide raw by maximum, and it does not load a font or script from a CDN.
+- The page prints `statement`, title, and year from the response. The large numeral is the returned `display` integer. The page does not divide raw by maximum, and it does not load a font or script from a CDN.
 - Searched `cinetrait/mixer.py`, `cinetrait/demo_server.py`, and `cinetrait/synthetic_catalog.py` for a movie API client. None is present.
 - No secrets, emails, or watch history are in the new files.
 
@@ -93,6 +93,6 @@ The seed mix is not fit for ranking. Zero display scores means the titles were w
 
 ## Accessibility
 
-Checked on the revised page: trait chips are buttons with `aria-pressed`, film and weight controls have visible labels, result groups are headings, and each card has a text badge (Ranked, Removed, or Not ranked) in addition to color. The score ring is hidden from assistive tech because the statement already speaks the number. `:focus-visible` draws a light outline. `prefers-reduced-motion` removes the hover shift.
+Checked on the program page: trait choices are buttons with `aria-pressed`, film and weight controls have visible labels, result groups are headings, and draft, mismatch, removed, and not-ranked states are written out, not conveyed by color alone. The large score numeral is hidden from assistive tech because the statement already speaks the number. `:focus-visible` draws a red outline. `prefers-reduced-motion` straightens the stamp tilt and the extra rule.
 
-Contrast was calculated with the WCAG relative-luminance formula on 8 December 2026, not with a browser audit tool. Cream `#f4efe6` on `#0c0b10` is 17.12:1. Muted `#d2c8b8` on `#0c0b10` is 11.85:1. Ink `#1a1208` on gold `#e8c27a` is 10.96:1. Removed badge `#ffe8e3` on `#6e3030` is 8.41:1. Not-ranked badge `#e6e8f0` on `#343846` is 9.54:1. Those pairs are above 4.5:1. A full WCAG audit was not performed.
+Contrast was calculated with the WCAG relative-luminance formula on 8 December 2026, not with a browser audit tool. Ink `#1c140f` on paper `#f4efe2` is 15.82:1. Muted `#3f342c` on that paper is 10.52:1. Red `#9e1b16` on the paper, and paper on that red, are both 6.98:1. Those pairs are above 4.5:1. A full WCAG audit was not performed. A screenshot was not taken; the owner runs this page locally.
