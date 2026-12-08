@@ -15,6 +15,7 @@
 | [ai/scoring-spec.md](ai/scoring-spec.md) | Deterministic compatibility formula |
 | [ai/attribute-rubric.md](ai/attribute-rubric.md) | Trait definitions and review process |
 | [ai/seed-catalog.md](ai/seed-catalog.md) | Local seed of titles and years, and annotation validation |
+| [product/mixer-prototype.md](product/mixer-prototype.md) | CineTrait AI local demo |
 | [ai/evaluation-methodology.md](ai/evaluation-methodology.md) | How quality will be measured |
 | [qa/test-strategy.md](qa/test-strategy.md) | Test levels and case types |
 | [qa/traceability.md](qa/traceability.md) | Features, decisions, and planned tests |

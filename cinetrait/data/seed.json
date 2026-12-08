@@ -1,31 +1,2527 @@
 {
   "rubric_version": "0.1",
   "films": [
-    {"id": "the-general", "title": "The General", "year": 1926, "annotations": []},
-    {"id": "modern-times", "title": "Modern Times", "year": 1936, "annotations": []},
-    {"id": "the-wizard-of-oz", "title": "The Wizard of Oz", "year": 1939, "annotations": []},
-    {"id": "citizen-kane", "title": "Citizen Kane", "year": 1941, "annotations": []},
-    {"id": "casablanca", "title": "Casablanca", "year": 1942, "annotations": []},
-    {"id": "the-third-man", "title": "The Third Man", "year": 1949, "annotations": []},
-    {"id": "all-about-eve", "title": "All About Eve", "year": 1950, "annotations": []},
-    {"id": "sunset-boulevard", "title": "Sunset Boulevard", "year": 1950, "annotations": []},
-    {"id": "singin-in-the-rain", "title": "Singin' in the Rain", "year": 1952, "annotations": []},
-    {"id": "rear-window", "title": "Rear Window", "year": 1954, "annotations": []},
-    {"id": "12-angry-men", "title": "12 Angry Men", "year": 1957, "annotations": []},
-    {"id": "vertigo", "title": "Vertigo", "year": 1958, "annotations": []},
-    {"id": "north-by-northwest", "title": "North by Northwest", "year": 1959, "annotations": []},
-    {"id": "some-like-it-hot", "title": "Some Like It Hot", "year": 1959, "annotations": []},
-    {"id": "psycho", "title": "Psycho", "year": 1960, "annotations": []},
-    {"id": "the-apartment", "title": "The Apartment", "year": 1960, "annotations": []},
-    {"id": "lawrence-of-arabia", "title": "Lawrence of Arabia", "year": 1962, "annotations": []},
-    {"id": "dr-strangelove", "title": "Dr. Strangelove", "year": 1964, "annotations": []},
-    {"id": "the-sound-of-music", "title": "The Sound of Music", "year": 1965, "annotations": []},
-    {"id": "2001-a-space-odyssey", "title": "2001: A Space Odyssey", "year": 1968, "annotations": []},
-    {"id": "the-godfather", "title": "The Godfather", "year": 1972, "annotations": []},
-    {"id": "chinatown", "title": "Chinatown", "year": 1974, "annotations": []},
-    {"id": "the-godfather-part-ii", "title": "The Godfather Part II", "year": 1974, "annotations": []},
-    {"id": "moonlight", "title": "Moonlight", "year": 2016, "annotations": []},
-    {"id": "get-out", "title": "Get Out", "year": 2017, "annotations": []},
-    {"id": "lady-bird", "title": "Lady Bird", "year": 2017, "annotations": []}
+    {
+      "id": "the-general",
+      "title": "The General",
+      "year": 1926,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The chase is easy to follow, with comic obstacles rather than a structure the viewer has to solve.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Feeling is present, but the jokes and stunts ask for more attention than the emotions.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Danger is constant and played lightly, so unease never takes over.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Events arrive in a rush, with little quiet between gags.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Physical comedy is the main way the film works.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "A courtship sits at the edge of the chase and does not steer it.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The images are organized around sight gags, and that visual play is easy to notice.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "The lead stays the same unruffled figure from start to finish.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Trains and towns are recognizable, while the stunts follow comic rules.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "A bright, propulsive mood holds the film together.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "modern-times",
+      "title": "Modern Times",
+      "year": 1936,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The episodes are clear and sequential, even as the setting shifts from factory to street.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Sympathy for the workers and the couple is a large part of why the film matters.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Pressure appears in the machinery and the street, then breaks into comedy.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The rhythm is quick, with set pieces stacked close together.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Comedy is the primary mode, including when the subject is work.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The partnership is a real storyline beside the gags.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Factory geometry and the tramp figure make the images deliberately comic.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The tramp changes circumstances more than he changes nature.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The workplace is recognizable, and the gags heighten it.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "A mix of cheer and worry about modern work stays in the air.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "the-wizard-of-oz",
+      "title": "The Wizard of Oz",
+      "year": 1939,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The journey has a clear goal and companions, not a structure that is itself the puzzle.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Longing for home and loyalty among the travelers are easy to feel.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Threat recurs on the road, without crowding out the songs.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Songs, travel, and set pieces alternate at a mixed pace.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Jokes and playful performances are regular, not the whole film.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "Friendship matters more here than a romantic story.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Color, design, and spectacle are primary reasons to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The travelers state what they hope to become, and the journey acknowledges that hope.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 0,
+          "confidence": "medium",
+          "rationale": "The world runs on magical rules rather than everyday cause.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Wonder is the mood the film is built to sustain.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "citizen-kane",
+      "title": "Citizen Kane",
+      "year": 1941,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "How the life is assembled, through accounts and time jumps, is a major subject.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Ambition, loss, and loneliness are strong, even when the tone is brisk.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Unease is present in the inquiry, and it does not dominate every scene.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Some passages are dense with incident and others linger on a single room.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Wit shows up in dialogue and is not the film's main mode.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Relationships matter, and romance is not the center.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Deep focus, shadow, and scale make imagery a primary pleasure.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "The question of who the man became, and why, is the film's center.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The public world is recognizable, with events heightened into legend.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "A chilly grandeur hangs over the whole inquiry.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "casablanca",
+      "title": "Casablanca",
+      "year": 1942,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Several pressures meet in one city, and the viewer can still track them.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Love, loyalty, and regret are primary reasons the film exists.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Danger is ongoing in a wartime refuge, beside talk and music.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Conversation and songs leave room between the sharper turns.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Dry jokes are regular without turning the film into a comedy.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "The romantic choice is the primary story.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Light, smoke, and close framing are a deliberate part of the experience.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The lead's hardness is questioned, and the change is acknowledged.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The cafe world is recognizable, with wartime events heightened.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Nostalgia and night-time glamour are reasons to stay with it.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "the-third-man",
+      "title": "The Third Man",
+      "year": 1949,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "A search through a divided city has more than one thread, and it stays followable.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Disappointment and affection are clear, without being the only subject.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Uncertainty about who can be trusted is sustained.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The film often waits, with long looks at streets and faces.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Irony surfaces, and comedy is not the mode.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "An attachment is significant and does not become the whole story.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Tilted frames and wet streets make imagery a primary reason to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The visitor's view of a friend is pressed, and that pressure is acknowledged.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The ruined city is recognizable, with events sharpened for suspense.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "A weary, uneasy mood is one of the main reasons to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "all-about-eve",
+      "title": "All About Eve",
+      "year": 1950,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Theater rivalries overlap, and the viewer is asked to follow more than one ambition.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Pride and hurt are easy to notice in the performances.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Social threat is steady in the dialogue.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Talk-heavy scenes and sharper confrontations alternate.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Wit is a regular part of the tone and often the point of a scene.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Romance is present and secondary to professional rivalry.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The images serve the faces and rooms more than they stylize them.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "How the central figures change under success and fear is the subject.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The backstage world follows recognizable social causes.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "A glittering, brittle mood stays with the theater world.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "sunset-boulevard",
+      "title": "Sunset Boulevard",
+      "year": 1950,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The telling looks backward over a Hollywood stay, and that shape matters.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Vanity, need, and pity are strongly felt.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The mansion's unease is sustained rather than brief.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The pace mixes languid household scenes with quicker industry business.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Bitter jokes are regular, inside a darker tone.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Entanglements exist, and they are not the primary story.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Shadow, staircases, and close-ups make the images a primary experience.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The writer's compromises, and the star's self-image, are central.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The industry is recognizable, heightened into a gothic household.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Decay and glamour together are a reason to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "singin-in-the-rain",
+      "title": "Singin' in the Rain",
+      "year": 1952,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The show-business problem is clear, with a few parallel efforts to solve it.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Joy and embarrassment are easy to feel, especially in the numbers.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "Little sustained unease; trouble is mostly comic.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Numbers and studio business keep the event rate high.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Comedy is a primary mode, in dialogue and in dance.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The romance is a significant storyline throughout.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Color, costumes, and staged numbers make imagery noticeably designed.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The leads adjust to a new kind of picture, and that adjustment is clear.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "A studio is recognizable, with musical rules that heighten it.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "High spirits are a primary reason to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "rear-window",
+      "title": "Rear Window",
+      "year": 1954,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "One apartment watches several neighboring stories, and the viewer tracks them together.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Curiosity, care, and frustration with confinement are noticeable.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Unease about what is happening across the courtyard dominates.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Long stretches of watching make the pace feel patient.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Humor appears in the banter and stays secondary.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The relationship in the apartment is a significant thread.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The courtyard set and the framing of windows are visually deliberate.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The watcher's certainty is tested, and that test is acknowledged.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The building's causes feel everyday, even when suspicion grows.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Sticky summer suspicion is a primary reason to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "12-angry-men",
+      "title": "12 Angry Men",
+      "year": 1957,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "One deliberation holds several lines of doubt, and they stay easy to separate.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Anger, pity, and stubbornness drive the argument.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Pressure in the room is the main experience.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The talk has a mixed rhythm, with pauses and sudden clashes.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "Humor is rare and incidental.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 0,
+          "confidence": "medium",
+          "rationale": "Romance is absent.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The single room is shot with clear visual intention, not as spectacle.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Several jurors move off their first position, and the film treats that as the point.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The jury room follows recognizable social causes.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Heat, fatigue, and conflict give the room a strong mood.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "vertigo",
+      "title": "Vertigo",
+      "year": 1958,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The story circles obsession, and that circling is part of what the film is about.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Longing and dread are primary reasons the film exists.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Mental pressure dominates the experience.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The pace is slow, with long approaches to places and faces.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 0,
+          "confidence": "medium",
+          "rationale": "Humor is essentially absent.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Romantic fixation is a major storyline.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Color, San Francisco views, and dream imagery are primary.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The lead's grip on reality and desire is the central change to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The city is recognizable, while the inner experience is heightened.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Dread and romantic ache are reasons to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "north-by-northwest",
+      "title": "North by Northwest",
+      "year": 1959,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "A mistaken-identity chase crosses several set pieces and stays legible.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Feeling is light beside the jeopardy and the jokes.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Pursuit and uncertainty are sustained.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "The event rate is very high.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Humor is a regular part of the tone.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "A romance develops as a significant side of the chase.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Crop fields, monuments, and tailored frames are visually deliberate.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The lead remains a capable charmer more than a transformed person.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Ordinary places are used under heightened thriller rules.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Glamorous jeopardy is a strong, sustained mood.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "some-like-it-hot",
+      "title": "Some Like It Hot",
+      "year": 1959,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Disguise creates more than one ongoing problem, and the film keeps them clear.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Affection and panic are easy to feel under the jokes.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "A threat sits under the comedy and returns often enough to matter.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The pace is fast, driven by entrances, lies, and reversals.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Comedy is the primary mode.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Romance is a significant storyline inside the farce.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Costumes and bandstand scenes are noticeably designed.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The disguises force the leads to see themselves differently, and the film acknowledges that.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The gangster world and the band are heightened for farce.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Fizz and flirtation make a clear mood, without being the only reason to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "psycho",
+      "title": "Psycho",
+      "year": 1960,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The film changes focus as it goes, and the viewer has to follow that shift.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Fear and guilt are strong, beside the shock.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Tension dominates the experience.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Quiet buildup and sudden bursts make a mixed rhythm.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "Humor is incidental at most.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "Romance is incidental.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Stark lighting and the motel's shapes are a deliberate part of the fear.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "What people are willing to do under pressure is examined, without a simple moral lesson.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Motels and small towns feel everyday, then the rules tilt.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Dread is a primary reason to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "the-apartment",
+      "title": "The Apartment",
+      "year": 1960,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The premise is clear: a career favor that complicates a private life.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Loneliness and tenderness are central to the experience.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Unease is present and usually softened by comedy.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Office bustle and quieter home scenes alternate.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Humor is a regular part of the tone.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The romance is a major storyline.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The office grid and the apartment are visually intentional.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The lead's willingness to lend out his life is questioned, and he responds.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Office politics follow recognizable causes.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "A bittersweet city mood runs through the film.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "lawrence-of-arabia",
+      "title": "Lawrence of Arabia",
+      "year": 1962,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "A long campaign has several political threads, presented on a large scale.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Pride, loyalty, and isolation are deeply felt.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Danger and moral strain recur without becoming a pure thriller.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "The pace is very slow, with long crossings and silences.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "Humor is incidental.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 0,
+          "confidence": "medium",
+          "rationale": "Romance is absent.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Desert images are a primary reason to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "How the lead is changed by power and belonging is the center.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The campaign's causes are recognizable, staged at epic scale.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Vastness and heat are a primary mood.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "dr-strangelove",
+      "title": "Dr. Strangelove",
+      "year": 1964,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "War-room procedure and a runaway order are tracked together.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The film invites laughter more than grief.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The stakes create sustained pressure, expressed as satire.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Briefings and set pieces move at a mixed, talky rhythm.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Satire is the primary mode.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 0,
+          "confidence": "medium",
+          "rationale": "Romance is absent.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The war room and the aircraft are designed to look both plain and absurd.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The figures are types who largely stay fixed.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Military procedure is recognizable and then exaggerated.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "A cold, comic doom hangs over the rooms.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "the-sound-of-music",
+      "title": "The Sound of Music",
+      "year": 1965,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The family story is clear, with the political pressure kept understandable.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Warmth and belonging are primary pleasures.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Threat appears and does not dominate the songs.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Musical numbers and household scenes make a mixed pace.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Light humor is a regular part of the family scenes.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The romance is a major storyline.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Mountains, costumes, and musical staging are visually generous.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The newcomer and the household both loosen, and the film shows that.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The household is recognizable, with events heightened by music.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Open-air cheer is a strong, sustained mood.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "2001-a-space-odyssey",
+      "title": "2001: A Space Odyssey",
+      "year": 1968,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "The structure itself, across long spans of time, is a major subject.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The film rarely asks the viewer to feel with a character.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Uncertainty about the mission and the machine is sustained in the later stretch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 0,
+          "confidence": "medium",
+          "rationale": "The pace is very slow, with long gaps between events.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 0,
+          "confidence": "medium",
+          "rationale": "Humor is absent.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 0,
+          "confidence": "medium",
+          "rationale": "Romance is absent.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Imagery is a primary reason the film exists.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "People remain small and largely unchanged beside the larger pattern.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The technology is speculative rather than everyday.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Awe and cold distance are primary reasons to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "the-godfather",
+      "title": "The Godfather",
+      "year": 1972,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Family business, succession, and rival groups ask the viewer to track several threads.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Loyalty, grief, and love of family are primary.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Threat is sustained around the family.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The pace is deliberate, with long gatherings between bursts of violence.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "Humor is incidental.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Marriages matter, and romance is not the center.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Shadow, warm interiors, and ceremony make imagery primary.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "A son's movement into the family role is the central change.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The social world is recognizable, with power heightened into ritual.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Solemn family gravity is a primary reason to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "chinatown",
+      "title": "Chinatown",
+      "year": 1974,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "A private inquiry keeps opening into civic power, and those layers have to be followed.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Disgust, pity, and attraction are strongly felt.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Suspicion and moral pressure dominate.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The investigation moves at a measured, mixed pace.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "Humor is incidental and dry.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "A relationship becomes a significant storyline.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Sunlit Los Angeles is shot with a deliberate, parched beauty.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The investigator's confidence is worn down, and that is central.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Water, money, and influence follow recognizable civic causes.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "A bleak, sun-bleached mood is a primary reason to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "the-godfather-part-ii",
+      "title": "The Godfather Part II",
+      "year": 1974,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Two generations are cut against each other, and that structure is a major subject.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Family love and the cost of power are primary.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Threat and mistrust are sustained across both stories.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The pace is slow, with long scenes of negotiation and memory.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "Humor is incidental.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Marriage is important and not the primary story.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Period light and parallel settings make imagery a primary experience.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "How power changes the son, set beside the father's rise, is the center.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Immigrant and boardroom worlds are recognizable, staged with ritual heightening.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "A cold family solemnity is a primary mood.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "moonlight",
+      "title": "Moonlight",
+      "year": 2016,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Three periods of one life are distinct, and the links are there to follow.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Tenderness, shame, and longing are primary reasons the film exists.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Social and private pressure recur without becoming a thriller.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "The pace is slow and observant.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 1,
+          "confidence": "medium",
+          "rationale": "Humor is rare.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Intimacy and desire form a significant storyline.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Color, faces, and night exteriors are a primary part of the experience.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Who the person becomes across the chapters is the center.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The neighborhood's causes feel everyday and specific.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "A hushed, aching mood is a primary reason to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "get-out",
+      "title": "Get Out",
+      "year": 2017,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "A weekend visit gathers social and eerie threads that the viewer is asked to connect.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Fear, attraction, and anger are strongly available.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Unease dominates the visit.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Polite scenes and sharper alarms make a mixed pace.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Humor is a regular release, not the primary mode.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "A new relationship is present and not the main subject.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "The house, the garden, and the close-ups are visually deliberate.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The visitor's reading of the hosts changes, and that change is central to the tension.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "A family weekend is recognizable, then the rules stop being ordinary.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Polite dread is a primary reason to watch.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    },
+    {
+      "id": "lady-bird",
+      "title": "Lady Bird",
+      "year": 2017,
+      "annotations": [
+        {
+          "trait": "narrative complexity",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "A school year is easy to follow, with home and friendship running beside it.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "emotional depth",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "The mother-daughter bond is a primary reason the film exists.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "psychological tension",
+          "level": 2,
+          "confidence": "medium",
+          "rationale": "Anxiety about the future is noticeable and not dominating.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "pacing",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The year moves at a mixed, conversational pace.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "humor",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Humor is a regular part of the tone.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "romance",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "Romance is a significant teenage storyline.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "cinematography",
+          "level": 3,
+          "confidence": "medium",
+          "rationale": "The city and the school are photographed with clear, unshowy care.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "character development",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "Leaving home, and seeing a parent more clearly, is central.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "realism",
+          "level": 5,
+          "confidence": "medium",
+          "rationale": "Money, school, and family follow everyday causes.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        },
+        {
+          "trait": "atmosphere",
+          "level": 4,
+          "confidence": "medium",
+          "rationale": "A fond, restless mood stays with the year.",
+          "status": "draft",
+          "method": "llm-assisted",
+          "rubric_version": "0.1"
+        }
+      ]
+    }
   ]
 }

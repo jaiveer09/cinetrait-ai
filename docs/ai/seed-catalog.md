@@ -41,13 +41,13 @@ An `llm-assisted` value may become `reviewed` after a person reviews it. The met
 ## Acceptance criteria
 
 1. The default seed loads and contains 20 to 30 films.
-2. Each committed film has an id, a title, a year, and an empty annotation list. The file has no plot, synopsis, or third-party review text.
+2. Each committed film has an id, a title, a year, and a complete annotation list. Every annotation is `draft` and `llm-assisted`. The file has no plot, synopsis, or third-party review text.
 3. A stored annotation, when tests supply one, includes level, confidence, rationale, status, method, and rubric version.
 4. The loader rejects a level outside 0 through 5, a non-integer level, an unknown trait, a duplicate trait, a partial trait set, a duplicate film, an unexpected text field, and a rationale that is empty or longer than 400 characters.
-5. An empty annotation list does not rank.
+5. A draft annotation does not rank unless the caller asks for an owner-review preview. That preview is labeled and is not a reviewed result.
 6. A synthetic draft does not rank. A synthetic reviewed row at medium or high confidence ranks only through `score_candidate`, and the test checks raw and maximum.
 7. Low confidence does not rank. Rationale text does not change raw, maximum, or display.
-8. The committed seed has no trait levels. Formula tests do not use it as an oracle.
+8. Formula tests do not use a real film's draft level as an oracle. A preview score for a seed film matches `score_candidate` on the same levels marked reviewed.
 9. The existing scoring tests pass in the same pytest run.
 
 A separate agent pass on 7 December 2026 reran `.venv/bin/python -m pytest -q` against commit `f2dd391` and observed 50 passed. It filed no defects. That pass is not human acceptance.
@@ -68,9 +68,15 @@ Measured on 7 December 2026, separate from that metric:
 .venv/bin/python -c "from cinetrait.catalog import load_seed; c=load_seed(); print(len(c.films), sum(len(f.annotations) for f in c.films))"
 ```
 
-Observed output: `26 0`.
+A later count on 8 December 2026, after the owner asked for draft annotations:
 
-The seed is fit to identify 26 films. It is not fit to rank them. Zero annotations means zero trait judgments, not a judgment that the films score zero. No product-owner relevance review has been recorded. No duplicate title and year is present; the loader rejects one. The seed file does not contain a forbidden plot source.
+```text
+.venv/bin/python -c "from cinetrait.catalog import load_seed; from cinetrait.scoring import ReviewStatus; c=load_seed(); print(len(c.films), sum(a.status is ReviewStatus.DRAFT for f in c.films for a in f.annotations), sum(a.status is ReviewStatus.REVIEWED for f in c.films for a in f.annotations))"
+```
+
+Observed output: `26 260 0`.
+
+The seed has a complete draft annotation on every trait and no reviewed annotation. It is fit for an owner-review preview. It is not fit to treat as a reviewed catalog. No product-owner relevance review has been recorded. The seed file does not contain a forbidden plot source.
 
 ## Security review
 

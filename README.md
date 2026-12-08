@@ -4,7 +4,7 @@ Beyond genres. Beyond recommendations.
 
 CineTrait AI is a personal, non-commercial portfolio project: a cinematic intelligence platform for understanding taste, mixing specific traits from known films, and explaining why a catalog title matches.
 
-The deterministic scoring function is in `cinetrait/scoring.py`. The local seed of film titles and years is in `cinetrait/data/seed.json`, validated by `cinetrait/catalog.py`. Trait levels are not filled yet. Decisions and standards remain the source of product context.
+The deterministic scoring function is in `cinetrait/scoring.py`. The local seed of film titles and years is in `cinetrait/data/seed.json`, validated by `cinetrait/catalog.py`. Trait levels in the seed are drafts pending owner review. The CineTrait AI demo can preview them and calls the scoring function. Decisions and standards remain the source of product context.
 
 ## Read this first
 
@@ -35,7 +35,17 @@ The name is finalized. Naming risks were reviewed and accepted. See [ADR-0001](d
 
 V1.0 features are CM-001 through CM-013. V1.1 and V1.2 stay out of implementation until the product owner approves them.
 
-Movie recommendations for the first scoring work come from original local data. External movie APIs, including TMDB, stay unused until written permission covers the intended use. The seed catalog spec is [docs/ai/seed-catalog.md](docs/ai/seed-catalog.md).
+Movie recommendations for the first scoring work come from original local data. External movie APIs, including TMDB, stay unused until written permission covers the intended use. The seed catalog spec is [docs/ai/seed-catalog.md](docs/ai/seed-catalog.md). The mixer prototype spec is [docs/product/mixer-prototype.md](docs/product/mixer-prototype.md).
+
+## CineTrait AI demo
+
+From the repository root, after the scoring-test install:
+
+```text
+.venv/bin/python -m cinetrait.demo_server
+```
+
+Open http://127.0.0.1:8765/ . The page runs the synthetic three-trait demo. "Show the project seed" lists the 26 films as insufficient data. The process binds to loopback only and does not call a movie API.
 
 ## Scoring tests
 
@@ -47,4 +57,4 @@ py -3 -m venv .venv
 .venv\Scripts\python -m pytest -q
 ```
 
-The last run, on 7 December 2026, used `.venv/bin/python -m pytest -q` and reported 50 passed. The 30 November 2026 run reported 20 passed. Both runs are recorded in [traceability](docs/qa/traceability.md). Neither run is the acceptance review.
+Earlier runs reported 20 passed on 30 November 2026, 50 passed on 7 December 2026, and 67 passed later that day. After the CineTrait AI page revision and the draft seed annotations, `.venv/bin/python -m pytest -q` on 8 December 2026 reported 70 passed. Those runs are in [traceability](docs/qa/traceability.md). None of them is the acceptance review.

@@ -31,4 +31,25 @@ A separate agent pass on 7 December 2026 reran that command against commit `f2dd
 
 The other cases in `tests/test_seed_catalog.py` ran in the same 7 December command: boundary levels, unknown and duplicate traits, rationale length, unexpected text fields, duplicate films, year bounds, llm-assisted status, malformed files, and rubric order. Acceptance review is open for those too.
 
+The mixer tests below first ran on 7 December 2026 in `.venv/bin/python -m pytest -q` with Python 3.12.3 and pytest 9.2.0. Result: 67 passed. The same command on 8 December 2026, after the CineTrait AI page revision and the draft seed annotations, reported 70 passed. Neither run is an acceptance review.
+
+| Feature | Decision | Test | Status |
+| --- | --- | --- | --- |
+| CM-001 | ADR-0003, scoring spec, DAT-93 | `tests/test_mixer.py::test_specification_candidate_returns_440_500_and_88` | Run 7 December 2026; acceptance review open |
+| CM-001 | ADR-0003, DAT-93 | `tests/test_mixer.py::test_unselected_humor_does_not_change_raw` | Run 7 December 2026; acceptance review open |
+| CM-001 | ADR-0003, DAT-93 | `tests/test_mixer.py::test_failed_runtime_constraint_removes_the_title_before_ranking` | Run 7 December 2026; acceptance review open |
+| CM-001 | ADR-0003, DAT-93 | `tests/test_mixer.py::test_draft_trait_is_insufficient_data_not_a_partial_score` | Run 7 December 2026; acceptance review open |
+| CM-001 | ADR-0003, DAT-93 | `tests/test_mixer.py::test_proportional_weights_share_a_ratio` | Run 7 December 2026; acceptance review open |
+| CM-001 | ADR-0003, DAT-93 | `tests/test_mixer.py::test_only_catalog_titles_are_returned_and_unknown_films_are_rejected` | Run 7 December 2026; acceptance review open |
+| CM-001 | ADR-0005, DAT-93 | `tests/test_mixer.py::test_project_seed_rows_are_insufficient_data_without_scores` | Run 7 December 2026; acceptance review open |
+| CM-001 | DAT-93 | `tests/test_mixer.py::test_http_demo_returns_the_specification_score_and_a_removed_title` | Run 7 December 2026; acceptance review open |
+| CM-001 | DAT-93 | `tests/test_mixer.py::test_http_seed_mix_lists_every_film_as_insufficient_data` | Run 7 December 2026; acceptance review open |
+| CM-001 | DAT-93 | `tests/test_mixer.py::test_http_page_names_cinetrait_and_does_not_score_itself` | Run 8 December 2026; acceptance review open |
+
+The same command also ran the ordering, invalid-input, unconstrained-Gale, opposite-level, and favicon cases in `tests/test_mixer.py`. Acceptance review is open for those too.
+
+A manual page pass on 7 December 2026 opened http://127.0.0.1:8765/ . Fixture Harbor showed "Compatibility score 88. Weighted match 440 of 500." Fixture Gale showed "Removed before ranking because the runtime limit was not met." After "Show the project seed", the ranked section said "No title was ranked" and Casablanca said "Not ranked. A selected film has no reviewed level for a chosen trait." That pass is not human acceptance.
+
+A separate agent pass the same day reran `.venv/bin/python -m pytest -q` and observed 67 passed. It found no defects and did not repeat the browser pass. That pass is not human acceptance and does not close DAT-93.
+
 V1.1 and V1.2 rows are omitted until those versions are approved for work.

@@ -23,6 +23,15 @@ Testing starts with the first function, not after the UI exists.
 
 Formula tests use synthetic films. Catalog reviews use real titles and stay labeled draft or reviewed. A passing formula test does not validate a draft annotation.
 
+## Mixer prototype
+
+Mixer tests live in `tests/test_mixer.py`. They call `run_mix`, which calls the scoring module. Synthetic fixtures and the project seed stay in separate cases.
+
+- Positive: the specification candidate returns raw 440, maximum 500, and display 88.
+- Negative: an unknown title is rejected and does not appear in the result.
+- Boundary: proportional weights, a runtime on the limit, and a missing runtime when a limit is set.
+- Edge: an unselected humor level, a draft trait withheld by default, and a labeled preview of the seed drafts.
+
 ## Catalog seed
 
 Catalog tests live in `tests/test_seed_catalog.py`. They do not assert a real film's trait level.
