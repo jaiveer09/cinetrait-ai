@@ -390,7 +390,7 @@ def test_http_page_names_cinetrait_and_does_not_score_itself():
     assert "Draft scores, pending owner review" in page
     assert "440" not in page
     assert "Removed by a constraint" in page
-    assert "score-ring" in page
+    assert "score-mark" in page
     assert "row.display" in page
     assert "Why this score" in page
     assert "5 - abs" not in page
