@@ -4,7 +4,7 @@ Beyond genres. Beyond recommendations.
 
 CineTrait AI is a personal, non-commercial portfolio project: a cinematic intelligence platform for understanding taste, mixing specific traits from known films, and explaining why a catalog title matches.
 
-The deterministic scoring function is in `cinetrait/scoring.py`. The local seed of film titles and years is in `cinetrait/data/seed.json`, validated by `cinetrait/catalog.py`. Trait levels are not filled yet. The Movie DNA Mixer prototype reads that catalog and calls the scoring function. Decisions and standards remain the source of product context.
+The deterministic scoring function is in `cinetrait/scoring.py`. The local seed of film titles and years is in `cinetrait/data/seed.json`, validated by `cinetrait/catalog.py`. Trait levels in the seed are drafts pending owner review. The CineTrait AI demo can preview them and calls the scoring function. Decisions and standards remain the source of product context.
 
 ## Read this first
 
@@ -37,7 +37,7 @@ V1.0 features are CM-001 through CM-013. V1.1 and V1.2 stay out of implementatio
 
 Movie recommendations for the first scoring work come from original local data. External movie APIs, including TMDB, stay unused until written permission covers the intended use. The seed catalog spec is [docs/ai/seed-catalog.md](docs/ai/seed-catalog.md). The mixer prototype spec is [docs/product/mixer-prototype.md](docs/product/mixer-prototype.md).
 
-## Mixer prototype
+## CineTrait AI demo
 
 From the repository root, after the scoring-test install:
 
@@ -57,4 +57,4 @@ py -3 -m venv .venv
 .venv\Scripts\python -m pytest -q
 ```
 
-Earlier runs reported 20 passed on 30 November 2026 and 50 passed earlier on 7 December 2026. The mixer run the same day, `.venv/bin/python -m pytest -q`, reported 67 passed. Those runs are in [traceability](docs/qa/traceability.md). None of them is the acceptance review.
+Earlier runs reported 20 passed on 30 November 2026, 50 passed on 7 December 2026, and 67 passed later that day. After the CineTrait AI page revision and the draft seed annotations, `.venv/bin/python -m pytest -q` on 8 December 2026 reported 70 passed. Those runs are in [traceability](docs/qa/traceability.md). None of them is the acceptance review.

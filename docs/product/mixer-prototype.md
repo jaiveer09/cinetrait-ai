@@ -1,4 +1,4 @@
-# Movie DNA Mixer prototype
+# CineTrait AI demo
 
 Status: implemented, acceptance review open.
 Issue: DAT-93. Parent feature: CM-001.
@@ -15,7 +15,7 @@ A person chooses traits from catalog films, sets a positive weight on each, and 
 3. Read Fixture Harbor as compatibility score 88, weighted match 440 of 500.
 4. Read Fixture Gale under removed titles. It has no score.
 5. Read Fixture Drift under insufficient data. It has no score.
-6. Switch to the project seed with the same three-trait shape, and no runtime limit. Every seed title is insufficient data, because no trait level has been drafted.
+6. Open the project seed. The page previews the draft levels, labels each ranked card "Draft scores, pending owner review," and still refuses to call those drafts reviewed facts. Without that preview flag, the same films are not ranked.
 
 The synthetic titles are fixtures. They are labeled as fixtures. They are not claims about real films.
 
@@ -25,7 +25,8 @@ The synthetic titles are fixtures. They are labeled as fixtures. They are not cl
 - A removed row says it was removed before ranking. It is not given a rank or a zero score.
 - An insufficient row says it is not ranked.
 - The page says the score is a weighted match on rubric 0.1 and is not a probability of enjoyment.
-- Pacing and realism stay ordinary traits. The prototype does not draw them as bars where a higher value is a better film.
+- The page title and header say CineTrait AI. The subtitle is "Mix your movie DNA".
+- A ranked card draws a ring from the display integer the server returned. The page does not divide raw by maximum. The ring is the compatibility score, not a trait level. Pacing and realism are not drawn as bars where a higher value is a better film.
 
 ## Acceptance criteria
 
@@ -43,11 +44,15 @@ The synthetic titles are fixtures. They are labeled as fixtures. They are not cl
 
 | State | What the viewer sees |
 | --- | --- |
-| Ranked | Rank number, title, year, compatibility score, raw, and maximum |
-| Removed | Em dash instead of a rank, and the removal sentence |
-| Insufficient data | Em dash instead of a rank, and the not-ranked sentence |
+| Ranked | Badge "Ranked", rank, title, year, a ring of the returned display score, and the statement |
+| Removed | Badge "Removed", no score ring, and the removal sentence |
+| Insufficient data | Badge "Not ranked", no score ring, and the not-ranked sentence |
 | No titles in a group | A sentence that the group is empty |
 | Request rejected | The error text, and the previous groups are left as they were until a later success replaces them |
+
+## Visual pattern
+
+The local page is the design artifact. It uses a dark field, a gold accent, system serif for the title, and system sans for controls. No font or stylesheet is loaded from a network. Trait choices are chips. Catalog choice is a pair of segments. Results are cards. Below 720 pixels the cards and the film/weight row stack in one column.
 
 ## What this slice does not do
 
@@ -64,7 +69,7 @@ Checks executed:
 - `serve` binds `127.0.0.1` only.
 - A body over 64,000 bytes is rejected. The pytest command covers that case.
 - `catalog` must be `synthetic` or `seed`. An injected title in the JSON does not appear in the result.
-- The page prints `statement`, title, and year from the response. It does not calculate a score.
+- The page prints `statement`, title, and year from the response. The score ring uses the returned `display` integer. The page does not divide raw by maximum, and it does not load a font or script from a CDN.
 - Searched `cinetrait/mixer.py`, `cinetrait/demo_server.py`, and `cinetrait/synthetic_catalog.py` for a movie API client. None is present.
 - No secrets, emails, or watch history are in the new files.
 
@@ -88,4 +93,6 @@ The seed mix is not fit for ranking. Zero display scores means the titles were w
 
 ## Accessibility
 
-Checked on the prototype page: every control is a native control with a visible text label, the result groups are headings, and status is written in words rather than color alone. Text is `#1a1a1a` on `#f7f4ef`, and the buttons are `#f7f4ef` on `#1a1a1a`. A contrast tool was not run. A full WCAG audit was not performed.
+Checked on the revised page: trait chips are buttons with `aria-pressed`, film and weight controls have visible labels, result groups are headings, and each card has a text badge (Ranked, Removed, or Not ranked) in addition to color. The score ring is hidden from assistive tech because the statement already speaks the number. `:focus-visible` draws a light outline. `prefers-reduced-motion` removes the hover shift.
+
+Contrast was calculated with the WCAG relative-luminance formula on 8 December 2026, not with a browser audit tool. Cream `#f4efe6` on `#0c0b10` is 17.12:1. Muted `#d2c8b8` on `#0c0b10` is 11.85:1. Ink `#1a1208` on gold `#e8c27a` is 10.96:1. Removed badge `#ffe8e3` on `#6e3030` is 8.41:1. Not-ranked badge `#e6e8f0` on `#343846` is 9.54:1. Those pairs are above 4.5:1. A full WCAG audit was not performed.

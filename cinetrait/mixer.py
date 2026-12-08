@@ -55,6 +55,7 @@ class MixRow:
     display: int | None
     reason: str | None
     statement: str
+    draft_preview: bool = False
 
 
 @dataclass(frozen=True)
@@ -91,17 +92,20 @@ def run_mix(
     maximum_minutes: int | None = None,
     runtime_minutes: Mapping[str, int | None] | None = None,
     notice: str | None = None,
+    preview_drafts: bool = False,
 ) -> MixResult:
     """Rank catalog films for one mix, or withhold a rank.
 
     Candidates are the films already in `catalog`. An unknown source film is
     an error, not a new title. A selected trait with no reviewed source level
-    withholds every rank. No partial score is returned.
+    withholds every rank. No partial score is returned. preview_drafts uses
+    draft levels for an owner-review preview and marks those rows.
     """
     selected = _choices(choices)
     constraint = _constraint(minimum_minutes, maximum_minutes)
     runtimes = runtime_minutes or {}
-    sources = _source_levels(catalog, selected)
+    sources = _source_levels(catalog, selected, preview_drafts=preview_drafts)
+    source_is_draft = _sources_are_draft(catalog, selected)
     if any(level is None for level in sources.values()):
         rows = tuple(
             _unranked(film, "source_unreviewed", runtime_missing=film.film_id not in runtimes or runtimes[film.film_id] is None)
@@ -126,8 +130,19 @@ def run_mix(
             runtime_minutes=runtime,
             runtime_constraint=constraint,
             in_catalog=True,
+            preview_drafts=preview_drafts,
         )
-        built.append(_from_outcome(film, outcome.status, outcome.score, outcome.reason, runtime is None))
+        draft_row = preview_drafts and (source_is_draft or _candidate_is_draft(film, selected))
+        built.append(
+            _from_outcome(
+                film,
+                outcome.status,
+                outcome.score,
+                outcome.reason,
+                runtime is None,
+                draft_preview=draft_row and outcome.status is RankStatus.RANKED,
+            )
+        )
     return MixResult(_ordered(tuple(built)), notice or _SCORE_NOTICE)
 
 
@@ -155,27 +170,52 @@ def _constraint(minimum: int | None, maximum: int | None) -> RuntimeConstraint |
         raise MixError(str(exc)) from exc
 
 
-def _source_levels(catalog: Catalog, choices: Sequence[TraitChoice]) -> dict[str, int | None]:
+def _source_levels(
+    catalog: Catalog,
+    choices: Sequence[TraitChoice],
+    *,
+    preview_drafts: bool,
+) -> dict[str, int | None]:
     levels: dict[str, int | None] = {}
     for choice in choices:
         try:
             film = catalog.get(choice.source_film_id)
         except CatalogError as exc:
             raise MixError(f"unknown film {choice.source_film_id}") from exc
-        levels[choice.trait] = _usable_level(film, choice.trait)
+        levels[choice.trait] = _usable_level(film, choice.trait, preview_drafts=preview_drafts)
     return levels
 
 
-def _usable_level(film: Film, trait: str) -> int | None:
+def _usable_level(film: Film, trait: str, *, preview_drafts: bool) -> int | None:
     for annotation in film.annotations:
         if annotation.trait != trait:
             continue
-        if (
-            annotation.status is ReviewStatus.REVIEWED
-            and annotation.confidence in (Confidence.MEDIUM, Confidence.HIGH)
-        ):
+        if annotation.confidence not in (Confidence.MEDIUM, Confidence.HIGH):
+            return None
+        if annotation.status is ReviewStatus.REVIEWED:
+            return annotation.level
+        if preview_drafts and annotation.status is ReviewStatus.DRAFT:
             return annotation.level
         return None
+    return None
+
+
+def _sources_are_draft(catalog: Catalog, choices: Sequence[TraitChoice]) -> bool:
+    for choice in choices:
+        film = catalog.get(choice.source_film_id)
+        if _status(film, choice.trait) is ReviewStatus.DRAFT:
+            return True
+    return False
+
+
+def _candidate_is_draft(film: Film, choices: Sequence[TraitChoice]) -> bool:
+    return any(_status(film, choice.trait) is ReviewStatus.DRAFT for choice in choices)
+
+
+def _status(film: Film, trait: str) -> ReviewStatus | None:
+    for annotation in film.annotations:
+        if annotation.trait == trait:
+            return annotation.status
     return None
 
 
@@ -186,7 +226,15 @@ def _observation(film: Film, trait: str) -> tuple[int | None, Confidence | None,
     return None, None, None
 
 
-def _from_outcome(film: Film, status: RankStatus, score, reason, runtime_missing: bool) -> MixRow:
+def _from_outcome(
+    film: Film,
+    status: RankStatus,
+    score,
+    reason,
+    runtime_missing: bool,
+    *,
+    draft_preview: bool,
+) -> MixRow:
     if status is RankStatus.RANKED and score is not None:
         row = MixRow(
             film.film_id,
@@ -210,7 +258,8 @@ def _from_outcome(film: Film, status: RankStatus, score, reason, runtime_missing
             row.maximum,
             row.display,
             row.reason,
-            _statement(row, runtime_missing),
+            _statement(row, runtime_missing, draft_preview=draft_preview),
+            draft_preview,
         )
     if status is RankStatus.EXCLUDED:
         exclusion = "constraint" if reason is ExclusionReason.CONSTRAINT else "excluded"
@@ -236,7 +285,7 @@ def _from_outcome(film: Film, status: RankStatus, score, reason, runtime_missing
             row.maximum,
             row.display,
             row.reason,
-            _statement(row, runtime_missing),
+            _statement(row, runtime_missing, draft_preview=False),
         )
     row = MixRow(
         film.film_id,
@@ -260,7 +309,7 @@ def _from_outcome(film: Film, status: RankStatus, score, reason, runtime_missing
         row.maximum,
         row.display,
         row.reason,
-        _statement(row, runtime_missing),
+        _statement(row, runtime_missing, draft_preview=False),
     )
 
 
@@ -287,16 +336,19 @@ def _unranked(film: Film, reason: str, *, runtime_missing: bool) -> MixRow:
         row.maximum,
         row.display,
         row.reason,
-        _statement(row, runtime_missing),
+        _statement(row, runtime_missing, draft_preview=False),
     )
 
 
-def _statement(row: MixRow, runtime_missing: bool) -> str:
+def _statement(row: MixRow, runtime_missing: bool, *, draft_preview: bool) -> str:
     if row.status is RankStatus.RANKED:
-        return (
+        score = (
             f"Compatibility score {row.display}. "
             f"Weighted match {row.raw} of {row.maximum}."
         )
+        if draft_preview:
+            return f"Draft score, pending owner review. {score}"
+        return score
     if row.status is RankStatus.EXCLUDED:
         if runtime_missing:
             return (
@@ -330,6 +382,7 @@ def _ordered(rows: tuple[MixRow, ...]) -> tuple[MixRow, ...]:
                 row.display,
                 row.reason,
                 row.statement,
+                row.draft_preview,
             )
         )
     ordered.extend(excluded)

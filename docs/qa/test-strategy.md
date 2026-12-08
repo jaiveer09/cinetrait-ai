@@ -30,7 +30,7 @@ Mixer tests live in `tests/test_mixer.py`. They call `run_mix`, which calls the 
 - Positive: the specification candidate returns raw 440, maximum 500, and display 88.
 - Negative: an unknown title is rejected and does not appear in the result.
 - Boundary: proportional weights, a runtime on the limit, and a missing runtime when a limit is set.
-- Edge: an unselected humor level, a draft trait, and the project seed with no trait levels.
+- Edge: an unselected humor level, a draft trait withheld by default, and a labeled preview of the seed drafts.
 
 ## Catalog seed
 

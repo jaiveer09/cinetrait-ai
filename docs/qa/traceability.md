@@ -31,7 +31,7 @@ A separate agent pass on 7 December 2026 reran that command against commit `f2dd
 
 The other cases in `tests/test_seed_catalog.py` ran in the same 7 December command: boundary levels, unknown and duplicate traits, rationale length, unexpected text fields, duplicate films, year bounds, llm-assisted status, malformed files, and rubric order. Acceptance review is open for those too.
 
-The mixer tests below ran on 7 December 2026 in `.venv/bin/python -m pytest -q` with Python 3.12.3 and pytest 9.2.0. Result: 67 passed. This run is not an acceptance review.
+The mixer tests below first ran on 7 December 2026 in `.venv/bin/python -m pytest -q` with Python 3.12.3 and pytest 9.2.0. Result: 67 passed. The same command on 8 December 2026, after the CineTrait AI page revision and the draft seed annotations, reported 70 passed. Neither run is an acceptance review.
 
 | Feature | Decision | Test | Status |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ The mixer tests below ran on 7 December 2026 in `.venv/bin/python -m pytest -q` 
 | CM-001 | ADR-0005, DAT-93 | `tests/test_mixer.py::test_project_seed_rows_are_insufficient_data_without_scores` | Run 7 December 2026; acceptance review open |
 | CM-001 | DAT-93 | `tests/test_mixer.py::test_http_demo_returns_the_specification_score_and_a_removed_title` | Run 7 December 2026; acceptance review open |
 | CM-001 | DAT-93 | `tests/test_mixer.py::test_http_seed_mix_lists_every_film_as_insufficient_data` | Run 7 December 2026; acceptance review open |
-| CM-001 | DAT-93 | `tests/test_mixer.py::test_http_page_does_not_embed_the_specification_score` | Run 7 December 2026; acceptance review open |
+| CM-001 | DAT-93 | `tests/test_mixer.py::test_http_page_names_cinetrait_and_does_not_score_itself` | Run 8 December 2026; acceptance review open |
 
 The same command also ran the ordering, invalid-input, unconstrained-Gale, opposite-level, and favicon cases in `tests/test_mixer.py`. Acceptance review is open for those too.
 

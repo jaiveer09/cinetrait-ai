@@ -169,12 +169,14 @@ def _selected(traits: Sequence[SelectedTrait]) -> list[SelectedTrait]:
     return selected
 
 
-def _usable(trait: SelectedTrait) -> bool:
-    return (
-        trait.candidate_level is not None
-        and trait.review_status is ReviewStatus.REVIEWED
-        and trait.confidence in (Confidence.MEDIUM, Confidence.HIGH)
-    )
+def _usable(trait: SelectedTrait, *, preview_drafts: bool = False) -> bool:
+    if trait.candidate_level is None:
+        return False
+    if trait.confidence not in (Confidence.MEDIUM, Confidence.HIGH):
+        return False
+    if trait.review_status is ReviewStatus.REVIEWED:
+        return True
+    return preview_drafts and trait.review_status is ReviewStatus.DRAFT
 
 
 def score_candidate(
@@ -183,19 +185,23 @@ def score_candidate(
     runtime_minutes: int | None = None,
     runtime_constraint: RuntimeConstraint | None = None,
     in_catalog: bool = True,
+    preview_drafts: bool = False,
 ) -> ScoringOutcome:
     """Rank one candidate, or refuse a rank when the title is ineligible.
 
     Hard exclusions run before the formula. A selected trait with no reviewed
     level, or with low confidence, produces insufficient data and no partial
     score. Weight 0 is ignored, including when that trait has no observation.
+
+    preview_drafts lets a medium or high draft supply its level for an
+    owner-review preview. The default remains to withhold drafts.
     """
     selected = _selected(traits)
     if not in_catalog:
         return ScoringOutcome(RankStatus.EXCLUDED, None, ExclusionReason.NOT_IN_CATALOG)
     if runtime_constraint is not None and not runtime_constraint.allows(runtime_minutes):
         return ScoringOutcome(RankStatus.EXCLUDED, None, ExclusionReason.CONSTRAINT)
-    if any(not _usable(trait) for trait in selected):
+    if any(not _usable(trait, preview_drafts=preview_drafts) for trait in selected):
         return ScoringOutcome(RankStatus.INSUFFICIENT_DATA, None, None)
 
     raw = 0

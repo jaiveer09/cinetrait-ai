@@ -6,7 +6,7 @@ Development follows the order in [project status](status.md). A later version is
 
 Updated 7 December 2026. This is the order for the next runs. V1.1 and V1.2 stay out of implementation.
 
-1. **CM-005 trait drafts.** The product owner writes a level, confidence, and a short rationale for every rubric trait on the 26-film seed. Leave each value `draft`. A model must not bulk-label these films before the product owner has reviewed at least 10 of them. The mixer prototype already runs, and every current seed title is insufficient data until these drafts exist.
+1. **CM-005 owner review of the seed drafts.** Draft levels, medium confidence, and short original rationales are in the seed for all 26 films. The owner reviews them. Leave accepted values reviewed, and revise the rubric version where there is disagreement. Until that review, the demo may preview the drafts only with a pending-review label. The default rank still withholds them.
 2. **CM-003 Explainable compatibility.** Show the per-trait contribution and reasons that cite stored fields only.
 3. **CM-004 Recommendation trust checks.** Reject an unknown title, a broken constraint, and malformed output in a way the caller can see.
 4. **CM-008 Movie discovery.** Browse the local catalog without running a mix.

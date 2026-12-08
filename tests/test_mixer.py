@@ -3,6 +3,7 @@
 import json
 import threading
 from fractions import Fraction
+from pathlib import Path
 from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -18,7 +19,7 @@ from cinetrait.mixer import (
     specification_choices,
     specification_limits,
 )
-from cinetrait.scoring import RankStatus
+from cinetrait.scoring import Confidence, RankStatus, ReviewStatus, score_candidate, SelectedTrait
 from cinetrait.synthetic_catalog import synthetic_catalog
 
 
@@ -169,6 +170,46 @@ def test_only_catalog_titles_are_returned_and_unknown_films_are_rejected():
         )
 
 
+def test_draft_preview_matches_the_scoring_module():
+    catalog = load_seed()
+    preview = run_mix(
+        catalog,
+        (TraitChoice("narrative complexity", "casablanca", 40),),
+        preview_drafts=True,
+    )
+    source = next(
+        annotation
+        for annotation in catalog.get("casablanca").annotations
+        if annotation.trait == "narrative complexity"
+    )
+    psycho = next(
+        annotation
+        for annotation in catalog.get("psycho").annotations
+        if annotation.trait == "narrative complexity"
+    )
+    expected = score_candidate(
+        [
+            SelectedTrait(
+                "narrative complexity",
+                source.level,
+                40,
+                psycho.level,
+                Confidence.MEDIUM,
+                ReviewStatus.REVIEWED,
+            )
+        ]
+    )
+    found = row(preview, "psycho")
+    assert found.draft_preview is True
+    assert (found.raw, found.maximum, found.display) == (
+        expected.score.raw,
+        expected.score.maximum,
+        expected.score.display,
+    )
+    plain = run_mix(catalog, (TraitChoice("narrative complexity", "casablanca", 40),))
+    assert all(item.display is None and item.draft_preview is False for item in plain.rows)
+
+
 def test_project_seed_rows_are_insufficient_data_without_scores():
     catalog = load_seed()
     choices = (
@@ -256,10 +297,11 @@ def test_http_demo_returns_the_specification_score_and_a_removed_title():
     assert "not a probability of enjoyment" in payload["notice"]
 
 
-def test_http_seed_mix_lists_every_film_as_insufficient_data():
+def test_http_seed_preview_ranks_drafts_and_labels_them():
     payload = mix_from_payload(
         {
             "catalog": "seed",
+            "preview_drafts": True,
             "choices": [
                 {"trait": "narrative complexity", "source_film_id": "casablanca", "weight": 40},
                 {"trait": "emotional depth", "source_film_id": "the-godfather", "weight": 35},
@@ -268,8 +310,21 @@ def test_http_seed_mix_lists_every_film_as_insufficient_data():
         }
     )
     assert len(payload["rows"]) == 26
-    assert all(item["status"] == "insufficient_data" and item["display"] is None for item in payload["rows"])
     assert "Casablanca" in {item["title"] for item in payload["rows"]}
+    assert "Draft scores, pending owner review" in payload["notice"]
+    ranked = [item for item in payload["rows"] if item["status"] == "ranked"]
+    assert ranked
+    assert all(item["draft_preview"] is True and item["display"] is not None for item in ranked)
+    assert all("pending owner review" in item["statement"] for item in ranked)
+    withheld = mix_from_payload(
+        {
+            "catalog": "seed",
+            "choices": [
+                {"trait": "narrative complexity", "source_film_id": "casablanca", "weight": 40},
+            ],
+        }
+    )
+    assert all(item["status"] == "insufficient_data" and item["display"] is None for item in withheld["rows"])
 
 
 def test_favicon_does_not_404():
@@ -282,12 +337,27 @@ def test_favicon_does_not_404():
         server.server_close()
 
 
-def test_http_page_does_not_embed_the_specification_score():
+def test_http_page_names_cinetrait_and_does_not_score_itself():
     page = _get("/")
-    assert "Movie DNA Mixer" in page
+    assert "<title>CineTrait AI</title>" in page
+    assert "Mix your movie DNA" in page
+    assert "Movie DNA Mixer" not in page
     assert "not a probability of enjoyment" in page
+    assert "Draft scores, pending owner review" in page
     assert "440" not in page
     assert "Removed by a constraint" in page
+    assert "score-ring" in page
+    assert "row.display" in page
+    assert "fonts.googleapis" not in page
+    assert "cdn." not in page
+    assert "raw /" not in page
+    assert "* 100" not in page
+
+
+def test_startup_message_names_cinetrait_ai():
+    source = Path("cinetrait/demo_server.py").read_text(encoding="utf-8")
+    assert "CineTrait AI at" in source
+    assert "Movie DNA Mixer" not in source
 
 
 def test_http_rejects_an_unknown_catalog_and_an_oversized_body():

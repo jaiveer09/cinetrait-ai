@@ -25,10 +25,10 @@ MAX_BODY_BYTES = 64_000
 PAGE_PATH = Path(__file__).resolve().parent / "demo_page.html"
 
 _SEED_NOTICE = (
-    "The project seed lists real film titles and years. Trait levels have not "
-    "been drafted, so these titles are not ranked. The compatibility score is "
-    "a weighted match to selected trait levels on rubric 0.1. It is not a "
-    "probability of enjoyment."
+    "Draft scores, pending owner review. These levels were written for this "
+    "project and are not reviewed facts. The compatibility score is a weighted "
+    "match to selected trait levels on rubric 0.1. It is not a probability of "
+    "enjoyment."
 )
 _FIXTURE_NOTICE = (
     "These titles are synthetic fixtures, not real films. "
@@ -96,6 +96,7 @@ def mix_from_payload(payload: Any) -> dict[str, Any]:
             raise MixError("each choice must name a trait, a source film, and a weight") from exc
     minimum = _optional_minutes(payload.get("minimum_minutes"), "minimum runtime")
     maximum = _optional_minutes(payload.get("maximum_minutes"), "maximum runtime")
+    preview_drafts = payload.get("preview_drafts") is True
     notice = _FIXTURE_NOTICE if name == "synthetic" else _SEED_NOTICE
     result = run_mix(
         catalog,
@@ -104,6 +105,7 @@ def mix_from_payload(payload: Any) -> dict[str, Any]:
         maximum_minutes=maximum,
         runtime_minutes=runtimes,
         notice=notice,
+        preview_drafts=preview_drafts,
     )
     return {
         "notice": result.notice,
@@ -119,6 +121,7 @@ def mix_from_payload(payload: Any) -> dict[str, Any]:
                 "display": row.display,
                 "reason": row.reason,
                 "statement": row.statement,
+                "draft_preview": row.draft_preview,
             }
             for row in result.rows
         ],
@@ -207,7 +210,7 @@ class MixerHandler(BaseHTTPRequestHandler):
 
 def serve(host: str = "127.0.0.1", port: int = 8765) -> None:
     server = ThreadingHTTPServer((host, port), MixerHandler)
-    print(f"Movie DNA Mixer at http://{host}:{port}/")
+    print(f"CineTrait AI at http://{host}:{port}/")
     server.serve_forever()
 
 

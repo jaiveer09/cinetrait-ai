@@ -100,7 +100,13 @@ def test_default_seed_identity_is_titles_and_years_only():
     assert 20 <= len(EXPECTED_SEED) <= 30
     assert actual == EXPECTED_SEED
     assert catalog.rubric_version == "0.1"
-    assert all(item.annotations == () for item in catalog.films)
+    assert all(len(item.annotations) == len(RUBRIC_TRAITS) for item in catalog.films)
+    assert all(
+        annotation.status is ReviewStatus.DRAFT
+        and annotation.method is AnnotationMethod.LLM_ASSISTED
+        for item in catalog.films
+        for annotation in item.annotations
+    )
     assert load_seed() == catalog
 
 
@@ -111,7 +117,26 @@ def test_default_seed_file_has_no_third_party_text():
     payload = json.loads(raw)
     for item in payload["films"]:
         assert set(item) == {"id", "title", "year", "annotations"}
-        assert item["annotations"] == []
+        assert len(item["annotations"]) == len(RUBRIC_TRAITS)
+        for annotation in item["annotations"]:
+            assert annotation["status"] == "draft"
+            assert annotation["method"] == "llm-assisted"
+
+
+def test_seed_annotations_are_complete_original_drafts():
+    catalog = load_seed()
+    assert len(catalog.films) == 26
+    for film in catalog.films:
+        assert tuple(annotation.trait for annotation in film.annotations) == RUBRIC_TRAITS
+        for annotation in film.annotations:
+            assert isinstance(annotation.level, int) and not isinstance(annotation.level, bool)
+            assert 0 <= annotation.level <= 5
+            assert annotation.confidence is Confidence.MEDIUM
+            assert annotation.status is ReviewStatus.DRAFT
+            assert annotation.method is AnnotationMethod.LLM_ASSISTED
+            assert annotation.rubric_version == "0.1"
+            assert annotation.rationale.strip()
+            assert len(annotation.rationale) <= MAX_RATIONALE_LENGTH
 
 
 def test_unknown_film_is_rejected():

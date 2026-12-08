@@ -3,42 +3,224 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CineTrait AI — Movie DNA Mixer</title>
+  <title>CineTrait AI</title>
   <style>
-    :root { color-scheme: light; }
-    body { margin: 0; background: #f7f4ef; color: #1a1a1a; font-family: Georgia, "Times New Roman", serif; }
-    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-    h1 { font-size: 1.8rem; line-height: 1.2; margin-bottom: 0.25rem; }
-    h2 { font-size: 1.15rem; margin: 1.75rem 0 0.4rem; }
-    p, li { line-height: 1.45; }
-    .tagline { margin-top: 0; }
-    form { margin-top: 1.25rem; }
-    fieldset { border: 1px solid #8a8175; margin: 0 0 1rem; padding: 0.75rem 1rem 1rem; }
-    legend { padding: 0 0.35rem; }
-    label { display: block; margin: 0.55rem 0 0.15rem; }
-    select, input, button { font: inherit; color: inherit; }
-    select, input { background: #fff; border: 1px solid #1a1a1a; padding: 0.35rem 0.45rem; }
-    .choice { display: grid; grid-template-columns: 1.4fr 1.4fr 0.6fr; gap: 0.5rem; margin-top: 0.75rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
-    button { background: #1a1a1a; color: #f7f4ef; border: 0; padding: 0.5rem 0.8rem; cursor: pointer; }
-    button.secondary { background: #fff; color: #1a1a1a; border: 1px solid #1a1a1a; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.35rem; border-bottom: 1px solid #c9c1b6; }
-    .error { border: 1px solid #1a1a1a; padding: 0.6rem 0.75rem; }
-    .empty { margin: 0.2rem 0 0; }
+    :root {
+      color-scheme: dark;
+      --bg: #0c0b10;
+      --card: #17141f;
+      --card-2: #211c2b;
+      --text: #f4efe6;
+      --muted: #d2c8b8;
+      --line: rgba(232, 194, 122, 0.28);
+      --accent: #e8c27a;
+      --ink: #1a1208;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 420px at 8% -10%, rgba(232, 194, 122, 0.16), transparent 55%),
+        radial-gradient(800px 480px at 100% 0%, rgba(92, 36, 64, 0.42), transparent 50%),
+        var(--bg);
+      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+      line-height: 1.45;
+    }
+    main { max-width: 68rem; margin: 0 auto; padding: 2.2rem 1.25rem 4rem; }
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      color: var(--accent);
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+    }
+    .tagline {
+      margin: 0.55rem 0 0;
+      font-family: Palatino, "Palatino Linotype", Georgia, serif;
+      font-size: 1.35rem;
+    }
+    .quiet { margin: 0.2rem 0 0; color: var(--muted); }
+    .notice {
+      margin: 1.4rem 0 0;
+      padding: 0.9rem 1rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 14px 14px 0;
+      background: rgba(232, 194, 122, 0.08);
+    }
+    form { margin-top: 1.4rem; display: grid; gap: 1rem; }
+    fieldset {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(18, 16, 24, 0.78);
+      padding: 0.85rem 1rem 1rem;
+    }
+    legend {
+      padding: 0 0.4rem;
+      color: var(--accent);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .segment { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .segment label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .segment label:hover { border-color: var(--accent); }
+    .segment input { accent-color: var(--accent); }
+    .choice {
+      margin-top: 0.75rem;
+      padding: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .choice p { margin: 0.7rem 0 0.35rem; color: var(--muted); font-size: 0.82rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip, button {
+      font: inherit;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+    .chip {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(244, 239, 230, 0.28);
+      border-radius: 999px;
+      padding: 0.38rem 0.72rem;
+      font-size: 0.82rem;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+    .film-weight { display: grid; gap: 0.75rem; }
+    label.field { display: block; }
+    label.field span { display: block; margin-bottom: 0.3rem; color: var(--muted); font-size: 0.82rem; }
+    select, input {
+      width: 100%;
+      background: #0e0c14;
+      color: var(--text);
+      border: 1px solid rgba(244, 239, 230, 0.28);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    button.primary, button.secondary { border-radius: 999px; padding: 0.62rem 1rem; }
+    button.primary { background: var(--accent); color: var(--ink); border: 0; font-weight: 650; }
+    button.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    button.primary:hover, button.secondary:hover { transform: translateY(-1px); }
+    button:focus-visible, .chip:focus-visible, select:focus-visible, input:focus-visible, .segment label:focus-within {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+    .error {
+      margin: 0;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #ffb4a8;
+      border-radius: 12px;
+      color: #ffd7d0;
+    }
+    h2 {
+      margin: 1.8rem 0 0.7rem;
+      font-family: Palatino, "Palatino Linotype", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+    }
+    .result-grid { display: grid; gap: 0.85rem; }
+    .result-card {
+      background: linear-gradient(180deg, var(--card-2), var(--card));
+      border: 1px solid rgba(232, 194, 122, 0.16);
+      border-radius: 16px;
+      padding: 1rem 1.05rem 1.1rem;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+    .result-card:hover { transform: translateY(-2px); border-color: rgba(232, 194, 122, 0.55); }
+    .result-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.18rem 0.55rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .badge-ranked { background: var(--accent); color: var(--ink); }
+    .badge-draft { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    .badge-removed { background: #6e3030; color: #ffe8e3; }
+    .badge-held { background: #343846; color: #e6e8f0; }
+    .rank { color: var(--muted); font-size: 0.85rem; }
+    .result-card h3 { margin: 0.7rem 0 0; font-size: 1.2rem; }
+    .meta { margin: 0.15rem 0 0; color: var(--muted); }
+    .score-ring {
+      width: 5.25rem;
+      height: 5.25rem;
+      margin: 0.8rem 0 0.2rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(from -90deg, var(--accent) calc(var(--score) * 1%), rgba(255, 255, 255, 0.1) 0);
+    }
+    .score-ring span {
+      width: 3.7rem;
+      height: 3.7rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #16131f;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.25rem;
+    }
+    .statement { margin: 0.7rem 0 0; }
+    .empty { margin: 0.2rem 0 0; color: var(--muted); }
+    @media (min-width: 720px) {
+      .film-weight { grid-template-columns: 2fr 0.8fr; }
+      .result-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 719px) {
+      main { padding: 1.4rem 0.9rem 3rem; }
+      .actions button { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+      .result-card:hover, button.primary:hover, button.secondary:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Movie DNA Mixer</h1>
-    <p class="tagline">Beyond genres. Beyond recommendations.</p>
-    <p id="notice">The compatibility score is a weighted match to the selected trait levels on rubric 0.1. It is not a probability of enjoyment.</p>
+    <p class="eyebrow">Personal cinematic intelligence</p>
+    <h1>CineTrait AI</h1>
+    <p class="tagline">Mix your movie DNA</p>
+    <p class="quiet">Beyond genres. Beyond recommendations.</p>
+    <p id="notice" class="notice">The compatibility score is a weighted match to the selected trait levels on rubric 0.1. It is not a probability of enjoyment.</p>
 
     <form id="mix-form">
       <fieldset>
         <legend>Catalog</legend>
-        <label><input type="radio" name="catalog" value="synthetic" checked> Synthetic fixtures</label>
-        <label><input type="radio" name="catalog" value="seed"> Project seed (titles and years only)</label>
+        <div class="segment" role="radiogroup" aria-label="Catalog">
+          <label><input type="radio" name="catalog" value="synthetic" checked> Synthetic fixtures</label>
+          <label><input type="radio" name="catalog" value="seed"> Project seed</label>
+        </div>
       </fieldset>
 
       <fieldset>
@@ -51,15 +233,19 @@
 
       <fieldset>
         <legend>Runtime limit</legend>
-        <label for="minimum-minutes">Minimum minutes</label>
-        <input id="minimum-minutes" name="minimum_minutes" inputmode="numeric" autocomplete="off">
-        <label for="maximum-minutes">Maximum minutes</label>
-        <input id="maximum-minutes" name="maximum_minutes" inputmode="numeric" autocomplete="off">
-        <p>Leave both empty to set no runtime limit. A title outside the limit is removed before ranking.</p>
+        <div class="film-weight">
+          <label class="field" for="minimum-minutes"><span>Minimum minutes</span>
+            <input id="minimum-minutes" name="minimum_minutes" inputmode="numeric" autocomplete="off">
+          </label>
+          <label class="field" for="maximum-minutes"><span>Maximum minutes</span>
+            <input id="maximum-minutes" name="maximum_minutes" inputmode="numeric" autocomplete="off">
+          </label>
+        </div>
+        <p class="quiet">Leave both empty to set no runtime limit. A title outside the limit is removed before ranking.</p>
       </fieldset>
 
       <div class="actions">
-        <button type="submit">Run mix</button>
+        <button type="submit" class="primary">Run mix</button>
         <button type="button" class="secondary" id="spec-demo">Run the specification demo</button>
         <button type="button" class="secondary" id="seed-demo">Show the project seed</button>
       </div>
@@ -99,19 +285,35 @@
     function addChoice(choice) {
       const row = document.createElement("div");
       row.className = "choice";
-      const traitLabel = document.createElement("label");
+
+      const traitLabel = document.createElement("p");
       traitLabel.textContent = "Trait";
-      const traitSelect = document.createElement("select");
-      traitSelect.className = "trait";
-      fillSelect(
-        traitSelect,
-        traits.map((trait) => ({ value: trait, label: trait })),
-        choice.trait,
-      );
-      traitLabel.append(traitSelect);
+      const chipGroup = document.createElement("div");
+      chipGroup.className = "chips";
+      chipGroup.setAttribute("role", "group");
+      chipGroup.setAttribute("aria-label", "Trait");
+      traits.forEach((trait) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip";
+        chip.textContent = trait;
+        chip.setAttribute("aria-pressed", trait === choice.trait ? "true" : "false");
+        chip.addEventListener("click", () => {
+          chipGroup.querySelectorAll(".chip").forEach((item) => {
+            item.setAttribute("aria-pressed", "false");
+          });
+          chip.setAttribute("aria-pressed", "true");
+        });
+        chipGroup.append(chip);
+      });
+
+      const filmWeight = document.createElement("div");
+      filmWeight.className = "film-weight";
 
       const filmLabel = document.createElement("label");
-      filmLabel.textContent = "From film";
+      filmLabel.className = "field";
+      const filmCaption = document.createElement("span");
+      filmCaption.textContent = "From film";
       const filmSelect = document.createElement("select");
       filmSelect.className = "film";
       const films = filmsByCatalog[selectedCatalog()] || [];
@@ -120,17 +322,21 @@
         films.map((film) => ({ value: film.id, label: film.title })),
         choice.source_film_id,
       );
-      filmLabel.append(filmSelect);
+      filmLabel.append(filmCaption, filmSelect);
 
       const weightLabel = document.createElement("label");
-      weightLabel.textContent = "Weight";
+      weightLabel.className = "field";
+      const weightCaption = document.createElement("span");
+      weightCaption.textContent = "Weight";
       const weight = document.createElement("input");
       weight.className = "weight";
       weight.inputMode = "numeric";
+      weight.setAttribute("aria-label", "Weight");
       weight.value = String(choice.weight);
-      weightLabel.append(weight);
+      weightLabel.append(weightCaption, weight);
 
-      row.append(traitLabel, filmLabel, weightLabel);
+      filmWeight.append(filmLabel, weightLabel);
+      row.append(traitLabel, chipGroup, filmWeight);
       choices.append(row);
     }
 
@@ -171,16 +377,20 @@
     }
 
     function formPayload() {
-      const choiceRows = [...choices.querySelectorAll(".choice")].map((row) => ({
-        trait: row.querySelector(".trait").value,
-        source_film_id: row.querySelector(".film").value,
-        weight: Number(row.querySelector(".weight").value),
-      }));
+      const choiceRows = [...choices.querySelectorAll(".choice")].map((row) => {
+        const pressed = row.querySelector('.chip[aria-pressed="true"]');
+        return {
+          trait: pressed ? pressed.textContent : "",
+          source_film_id: row.querySelector(".film").value,
+          weight: Number(row.querySelector(".weight").value),
+        };
+      });
       return {
         catalog: selectedCatalog(),
         choices: choiceRows,
         minimum_minutes: readMinutes("#minimum-minutes"),
         maximum_minutes: readMinutes("#maximum-minutes"),
+        preview_drafts: selectedCatalog() === "seed",
       };
     }
 
@@ -194,6 +404,36 @@
       errorBox.textContent = "";
     }
 
+    function badge(row) {
+      const span = document.createElement("span");
+      span.className = "badge";
+      if (row.draft_preview) {
+        span.classList.add("badge-draft");
+        span.textContent = "Draft scores, pending owner review";
+      } else if (row.status === "ranked") {
+        span.classList.add("badge-ranked");
+        span.textContent = "Ranked";
+      } else if (row.status === "excluded") {
+        span.classList.add("badge-removed");
+        span.textContent = "Removed";
+      } else {
+        span.classList.add("badge-held");
+        span.textContent = "Not ranked";
+      }
+      return span;
+    }
+
+    function scoreRing(display) {
+      const ring = document.createElement("div");
+      ring.className = "score-ring";
+      ring.setAttribute("aria-hidden", "true");
+      ring.style.setProperty("--score", String(display));
+      const value = document.createElement("span");
+      value.textContent = String(display);
+      ring.append(value);
+      return ring;
+    }
+
     function section(id, rows, emptyText) {
       const target = document.querySelector(id);
       target.replaceChildren();
@@ -204,23 +444,36 @@
         target.append(paragraph);
         return;
       }
-      const table = document.createElement("table");
-      const head = document.createElement("thead");
-      head.innerHTML = "<tr><th>Rank</th><th>Title</th><th>Result</th></tr>";
-      const body = document.createElement("tbody");
+      const grid = document.createElement("div");
+      grid.className = "result-grid";
       rows.forEach((row) => {
-        const tr = document.createElement("tr");
-        const rank = document.createElement("td");
-        rank.textContent = row.rank == null ? "—" : String(row.rank);
-        const title = document.createElement("td");
-        title.textContent = `${row.title} (${row.year})`;
-        const result = document.createElement("td");
-        result.textContent = row.statement;
-        tr.append(rank, title, result);
-        body.append(tr);
+        const card = document.createElement("article");
+        card.className = "result-card";
+        const top = document.createElement("div");
+        top.className = "result-top";
+        top.append(badge(row));
+        if (row.rank != null) {
+          const rank = document.createElement("span");
+          rank.className = "rank";
+          rank.textContent = `Rank ${row.rank}`;
+          top.append(rank);
+        }
+        const title = document.createElement("h3");
+        title.textContent = row.title;
+        const year = document.createElement("p");
+        year.className = "meta";
+        year.textContent = String(row.year);
+        const statement = document.createElement("p");
+        statement.className = "statement";
+        statement.textContent = row.statement;
+        card.append(top, title, year);
+        if (row.status === "ranked" && typeof row.display === "number") {
+          card.append(scoreRing(row.display));
+        }
+        card.append(statement);
+        grid.append(card);
       });
-      table.append(head, body);
-      target.append(table);
+      target.append(grid);
     }
 
     function render(payload) {
@@ -244,6 +497,9 @@
         return;
       }
       render(body);
+      if (location.hash === "#results") {
+        document.querySelector("#ranked").scrollIntoView();
+      }
     }
 
     document.querySelectorAll('input[name="catalog"]').forEach((input) => {
@@ -291,6 +547,7 @@
         ],
         minimum_minutes: null,
         maximum_minutes: null,
+        preview_drafts: true,
       };
       choices.replaceChildren();
       payload.choices.forEach((choice) => addChoice(choice));
@@ -298,7 +555,7 @@
     });
 
     Promise.all([loadCatalog("synthetic"), loadCatalog("seed")]).then(() => {
-      document.querySelector("#spec-demo").click();
+      document.querySelector("#seed-demo").click();
     }).catch((error) => {
       showError(error.message);
     });
