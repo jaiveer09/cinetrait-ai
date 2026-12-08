@@ -32,6 +32,10 @@ Mixer tests live in `tests/test_mixer.py`. They call `run_mix`, which calls the 
 - Boundary: proportional weights, a runtime on the limit, and a missing runtime when a limit is set.
 - Edge: an unselected humor level, a draft trait withheld by default, and a labeled preview of the seed drafts.
 
+## Explanations
+
+Explanation tests live in `tests/test_mixer.py`. A ranked row's contributions must sum to the raw score from the scoring module. Withheld rows have no contribution lines.
+
 ## Catalog seed
 
 Catalog tests live in `tests/test_seed_catalog.py`. They do not assert a real film's trait level.

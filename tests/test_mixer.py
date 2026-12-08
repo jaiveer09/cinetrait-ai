@@ -45,6 +45,45 @@ def test_specification_candidate_returns_440_500_and_88():
     assert "probability" not in harbor.statement
 
 
+def test_ranked_explanation_cites_stored_levels_and_sums_to_raw():
+    harbor = row(spec_result(), "fixture-harbor")
+    by_trait = {item.trait: item for item in harbor.contributions}
+    assert set(by_trait) == {
+        "narrative complexity",
+        "emotional depth",
+        "psychological tension",
+    }
+    complexity = by_trait["narrative complexity"]
+    emotion = by_trait["emotional depth"]
+    tension = by_trait["psychological tension"]
+    assert (complexity.source_level, complexity.candidate_level, complexity.trait_match) == (5, 5, 5)
+    assert complexity.weighted == 200
+    assert complexity.mismatch is False
+    assert "Fixture North" in complexity.reason
+    assert (emotion.source_level, emotion.candidate_level, emotion.trait_match, emotion.weighted) == (
+        5,
+        4,
+        4,
+        140,
+    )
+    assert emotion.mismatch is True
+    assert tension.weighted == 100
+    assert sum(item.weighted for item in harbor.contributions) == harbor.raw == 440
+    assert "probability" not in complexity.reason
+
+
+def test_withheld_titles_explain_without_a_partial_score():
+    result = spec_result()
+    gale = row(result, "fixture-gale")
+    drift = row(result, "fixture-drift")
+    assert gale.contributions == ()
+    assert gale.raw is None
+    assert drift.contributions == ()
+    assert drift.raw is None
+    assert any("emotional depth" in line and "draft" in line for line in drift.uncertainty)
+    assert all("contributes" not in line for line in drift.uncertainty)
+
+
 def test_unselected_humor_does_not_change_raw():
     result = spec_result()
     low = row(result, "fixture-humor-low")
@@ -294,7 +333,12 @@ def test_http_demo_returns_the_specification_score_and_a_removed_title():
     )
     assert gale["status"] == "excluded"
     assert gale["display"] is None
+    assert gale["contributions"] == []
     assert "not a probability of enjoyment" in payload["notice"]
+    traits = {item["trait"]: item for item in harbor["contributions"]}
+    assert sum(item["weighted"] for item in harbor["contributions"]) == 440
+    assert traits["emotional depth"]["mismatch"] is True
+    assert "humor" not in traits
 
 
 def test_http_seed_preview_ranks_drafts_and_labels_them():
@@ -348,6 +392,8 @@ def test_http_page_names_cinetrait_and_does_not_score_itself():
     assert "Removed by a constraint" in page
     assert "score-ring" in page
     assert "row.display" in page
+    assert "Why this score" in page
+    assert "5 - abs" not in page
     assert "fonts.googleapis" not in page
     assert "cdn." not in page
     assert "raw /" not in page

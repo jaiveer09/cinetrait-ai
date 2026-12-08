@@ -19,6 +19,7 @@ from cinetrait.scoring import (
     RuntimeConstraint,
     SelectedTrait,
     score_candidate,
+    trait_match,
 )
 
 
@@ -44,6 +45,24 @@ class TraitChoice:
 
 
 @dataclass(frozen=True)
+class TraitContribution:
+    """One selected trait's share of a score. Unselected traits are omitted."""
+
+    trait: str
+    source_film: str
+    source_level: int
+    candidate_level: int
+    weight: int
+    trait_match: int
+    weighted: int
+    confidence: str
+    review_status: str
+    rationale: str
+    mismatch: bool
+    reason: str
+
+
+@dataclass(frozen=True)
 class MixRow:
     film_id: str
     title: str
@@ -56,6 +75,8 @@ class MixRow:
     reason: str | None
     statement: str
     draft_preview: bool = False
+    contributions: tuple[TraitContribution, ...] = ()
+    uncertainty: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -107,12 +128,21 @@ def run_mix(
     sources = _source_levels(catalog, selected, preview_drafts=preview_drafts)
     source_is_draft = _sources_are_draft(catalog, selected)
     if any(level is None for level in sources.values()):
+        blockers = _source_blockers(catalog, selected)
         rows = tuple(
-            _unranked(film, "source_unreviewed", runtime_missing=film.film_id not in runtimes or runtimes[film.film_id] is None)
+            _unranked(
+                film,
+                "source_unreviewed",
+                runtime_missing=film.film_id not in runtimes or runtimes[film.film_id] is None,
+                uncertainty=blockers,
+            )
             for film in catalog.films
         )
         return MixResult(_ordered(rows), notice or _SCORE_NOTICE)
 
+    source_titles = {
+        choice.trait: catalog.get(choice.source_film_id).title for choice in selected
+    }
     built: list[MixRow] = []
     for film in catalog.films:
         runtime = runtimes.get(film.film_id)
@@ -133,6 +163,15 @@ def run_mix(
             preview_drafts=preview_drafts,
         )
         draft_row = preview_drafts and (source_is_draft or _candidate_is_draft(film, selected))
+        contributions: tuple[TraitContribution, ...] = ()
+        uncertainty: tuple[str, ...] = ()
+        if outcome.status is RankStatus.RANKED and outcome.score is not None:
+            contributions = _contributions(film, selected, sources, source_titles)
+            if sum(item.weighted for item in contributions) != outcome.score.raw:
+                raise MixError("explanation does not match the score")
+            uncertainty = _ranked_uncertainty(contributions)
+        elif outcome.status is RankStatus.INSUFFICIENT_DATA:
+            uncertainty = _candidate_blockers(film, selected, preview_drafts=preview_drafts)
         built.append(
             _from_outcome(
                 film,
@@ -141,6 +180,8 @@ def run_mix(
                 outcome.reason,
                 runtime is None,
                 draft_preview=draft_row and outcome.status is RankStatus.RANKED,
+                contributions=contributions,
+                uncertainty=uncertainty,
             )
         )
     return MixResult(_ordered(tuple(built)), notice or _SCORE_NOTICE)
@@ -226,6 +267,107 @@ def _observation(film: Film, trait: str) -> tuple[int | None, Confidence | None,
     return None, None, None
 
 
+def _annotation(film: Film, trait: str):
+    for annotation in film.annotations:
+        if annotation.trait == trait:
+            return annotation
+    return None
+
+
+def _contributions(
+    film: Film,
+    choices: Sequence[TraitChoice],
+    sources: Mapping[str, int | None],
+    source_titles: Mapping[str, str],
+) -> tuple[TraitContribution, ...]:
+    built: list[TraitContribution] = []
+    for choice in choices:
+        annotation = _annotation(film, choice.trait)
+        source_level = sources[choice.trait]
+        if annotation is None or annotation.level is None or source_level is None:
+            continue
+        matched = trait_match(annotation.level, source_level)
+        weighted = choice.weight * matched
+        mismatch = matched < 5
+        reason = (
+            f"{choice.trait} is {source_level} on {source_titles[choice.trait]} "
+            f"and {annotation.level} on this title. "
+            f"Trait match {matched}. Weight {choice.weight} contributes {weighted}."
+        )
+        built.append(
+            TraitContribution(
+                choice.trait,
+                source_titles[choice.trait],
+                source_level,
+                annotation.level,
+                choice.weight,
+                matched,
+                weighted,
+                annotation.confidence.value,
+                annotation.status.value,
+                annotation.rationale,
+                mismatch,
+                reason,
+            )
+        )
+    return tuple(built)
+
+
+def _ranked_uncertainty(contributions: Sequence[TraitContribution]) -> tuple[str, ...]:
+    notes: list[str] = []
+    for item in contributions:
+        if item.review_status == ReviewStatus.DRAFT.value:
+            notes.append(f"{item.trait} is a draft pending owner review.")
+        if item.confidence == Confidence.MEDIUM.value:
+            notes.append(f"Confidence for {item.trait} is medium.")
+        if item.confidence == Confidence.LOW.value:
+            notes.append(f"Confidence for {item.trait} is low.")
+    return tuple(notes)
+
+
+def _source_blockers(catalog: Catalog, choices: Sequence[TraitChoice]) -> tuple[str, ...]:
+    notes: list[str] = []
+    for choice in choices:
+        film = catalog.get(choice.source_film_id)
+        annotation = _annotation(film, choice.trait)
+        if annotation is None or annotation.level is None:
+            notes.append(f"{choice.trait} has no stored level on {film.title}.")
+        elif annotation.confidence is Confidence.LOW:
+            notes.append(f"Confidence for {choice.trait} on {film.title} is low.")
+        elif annotation.status is not ReviewStatus.REVIEWED:
+            notes.append(
+                f"{choice.trait} on {film.title} is {annotation.status.value}, "
+                "so it was not used in a score."
+            )
+        else:
+            notes.append(f"{choice.trait} on {film.title} could not be used in a score.")
+    return tuple(notes)
+
+
+def _candidate_blockers(
+    film: Film,
+    choices: Sequence[TraitChoice],
+    *,
+    preview_drafts: bool,
+) -> tuple[str, ...]:
+    notes: list[str] = []
+    for choice in choices:
+        annotation = _annotation(film, choice.trait)
+        if annotation is None or annotation.level is None:
+            notes.append(f"{choice.trait} has no stored level on this title.")
+            continue
+        if annotation.confidence is Confidence.LOW:
+            notes.append(f"Confidence for {choice.trait} is low.")
+            continue
+        draft_allowed = preview_drafts and annotation.status is ReviewStatus.DRAFT
+        if annotation.status is not ReviewStatus.REVIEWED and not draft_allowed:
+            notes.append(
+                f"{choice.trait} is {annotation.status.value} on this title, "
+                "so it was not used in a score."
+            )
+    return tuple(notes)
+
+
 def _from_outcome(
     film: Film,
     status: RankStatus,
@@ -234,6 +376,8 @@ def _from_outcome(
     runtime_missing: bool,
     *,
     draft_preview: bool,
+    contributions: tuple[TraitContribution, ...] = (),
+    uncertainty: tuple[str, ...] = (),
 ) -> MixRow:
     if status is RankStatus.RANKED and score is not None:
         row = MixRow(
@@ -260,6 +404,8 @@ def _from_outcome(
             row.reason,
             _statement(row, runtime_missing, draft_preview=draft_preview),
             draft_preview,
+            contributions,
+            uncertainty,
         )
     if status is RankStatus.EXCLUDED:
         exclusion = "constraint" if reason is ExclusionReason.CONSTRAINT else "excluded"
@@ -286,6 +432,9 @@ def _from_outcome(
             row.display,
             row.reason,
             _statement(row, runtime_missing, draft_preview=False),
+            False,
+            (),
+            uncertainty,
         )
     row = MixRow(
         film.film_id,
@@ -310,10 +459,19 @@ def _from_outcome(
         row.display,
         row.reason,
         _statement(row, runtime_missing, draft_preview=False),
+        False,
+        (),
+        uncertainty,
     )
 
 
-def _unranked(film: Film, reason: str, *, runtime_missing: bool) -> MixRow:
+def _unranked(
+    film: Film,
+    reason: str,
+    *,
+    runtime_missing: bool,
+    uncertainty: tuple[str, ...] = (),
+) -> MixRow:
     row = MixRow(
         film.film_id,
         film.title,
@@ -337,6 +495,9 @@ def _unranked(film: Film, reason: str, *, runtime_missing: bool) -> MixRow:
         row.display,
         row.reason,
         _statement(row, runtime_missing, draft_preview=False),
+        False,
+        (),
+        uncertainty,
     )
 
 
@@ -383,6 +544,8 @@ def _ordered(rows: tuple[MixRow, ...]) -> tuple[MixRow, ...]:
                 row.reason,
                 row.statement,
                 row.draft_preview,
+                row.contributions,
+                row.uncertainty,
             )
         )
     ordered.extend(excluded)

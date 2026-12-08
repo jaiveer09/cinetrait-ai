@@ -191,6 +191,21 @@
       font-size: 1.25rem;
     }
     .statement { margin: 0.7rem 0 0; }
+    .why {
+      margin: 0.9rem 0 0;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .explanation { list-style: none; margin: 0.35rem 0 0; padding: 0; }
+    .explanation li {
+      margin-top: 0.55rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid rgba(244, 239, 230, 0.12);
+    }
+    .explanation p { margin: 0.35rem 0 0; }
+    .badge-mismatch { background: transparent; color: #ffd7c2; border: 1px solid #ffd7c2; }
     .empty { margin: 0.2rem 0 0; color: var(--muted); }
     @media (min-width: 720px) {
       .film-weight { grid-template-columns: 2fr 0.8fr; }
@@ -434,6 +449,56 @@
       return ring;
     }
 
+    function explanation(row) {
+      const wrap = document.createElement("div");
+      const contributions = row.contributions || [];
+      const uncertainty = row.uncertainty || [];
+      if (contributions.length === 0 && uncertainty.length === 0) {
+        return wrap;
+      }
+      const heading = document.createElement("p");
+      heading.className = "why";
+      heading.textContent = contributions.length ? "Why this score" : "Why it was not scored";
+      wrap.append(heading);
+      if (contributions.length) {
+        const list = document.createElement("ul");
+        list.className = "explanation";
+        contributions.forEach((item) => {
+          const entry = document.createElement("li");
+          if (item.mismatch) {
+            const tag = document.createElement("span");
+            tag.className = "badge badge-mismatch";
+            tag.textContent = "Mismatch";
+            entry.append(tag);
+          }
+          const reason = document.createElement("p");
+          reason.textContent = item.reason;
+          entry.append(reason);
+          if (item.rationale) {
+            const note = document.createElement("p");
+            note.className = "meta";
+            note.textContent = `Stored note: ${item.rationale}`;
+            entry.append(note);
+          }
+          list.append(entry);
+        });
+        wrap.append(list);
+      }
+      if (uncertainty.length) {
+        const label = document.createElement("p");
+        label.className = "why";
+        label.textContent = "Uncertainty";
+        wrap.append(label);
+        uncertainty.forEach((line) => {
+          const note = document.createElement("p");
+          note.className = "meta";
+          note.textContent = line;
+          wrap.append(note);
+        });
+      }
+      return wrap;
+    }
+
     function section(id, rows, emptyText) {
       const target = document.querySelector(id);
       target.replaceChildren();
@@ -471,6 +536,7 @@
           card.append(scoreRing(row.display));
         }
         card.append(statement);
+        card.append(explanation(row));
         grid.append(card);
       });
       target.append(grid);
