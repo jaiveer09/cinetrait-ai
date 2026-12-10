@@ -112,11 +112,14 @@ def test_default_seed_identity_is_titles_and_years_only():
 
 def test_default_seed_file_has_no_third_party_text():
     raw = default_seed_path().read_text(encoding="utf-8").lower()
+    # tmdb_id is a numeric key, not TMDB prose. The rest of the file stays free of that name.
+    prose = raw.replace('"tmdb_id"', "")
     for banned in BANNED_SEED_TEXT:
-        assert banned not in raw
+        assert banned not in prose
     payload = json.loads(raw)
     for item in payload["films"]:
-        assert set(item) == {"id", "title", "year", "annotations"}
+        assert {"id", "title", "year", "annotations"} <= set(item)
+        assert set(item) <= {"id", "title", "year", "annotations", "tmdb_id"}
         assert len(item["annotations"]) == len(RUBRIC_TRAITS)
         for annotation in item["annotations"]:
             assert annotation["status"] == "draft"
