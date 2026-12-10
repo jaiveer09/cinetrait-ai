@@ -39,6 +39,7 @@ RUBRIC_TRAITS = (
 
 _ROOT_FIELDS = frozenset({"rubric_version", "films"})
 _FILM_FIELDS = frozenset({"id", "title", "year", "annotations"})
+_OPTIONAL_FILM_FIELDS = frozenset({"tmdb_id"})
 _ANNOTATION_FIELDS = frozenset(
     {
         "trait",
@@ -80,6 +81,7 @@ class Film:
     title: str
     year: int
     annotations: tuple[TraitAnnotation, ...]
+    tmdb_id: int | None = None
 
 
 @dataclass(frozen=True)
@@ -179,13 +181,13 @@ def _catalog_from_payload(payload: object) -> Catalog:
 
 def _film_from_object(value: object) -> Film:
     film = _object(value, "film")
-    _reject_unexpected(film, _FILM_FIELDS)
+    _reject_unexpected(film, _FILM_FIELDS | _OPTIONAL_FILM_FIELDS)
     _require_fields(film, _FILM_FIELDS, "film")
     film_id = _film_id(film["id"])
     title = _plain_text(film["title"], f"{film_id}: title", MAX_TITLE_LENGTH)
     year = _year(film_id, film["year"])
     annotations = _annotations(film_id, film["annotations"])
-    return Film(film_id, title, year, annotations)
+    return Film(film_id, title, year, annotations, _tmdb_id(film_id, film.get("tmdb_id")))
 
 
 def _annotations(film_id: str, value: object) -> tuple[TraitAnnotation, ...]:
@@ -250,6 +252,14 @@ def _require_fields(obj: Mapping[str, object], required: frozenset[str], label: 
     missing = sorted(required - set(obj))
     if missing:
         raise CatalogError(f"{label} is missing {missing[0]}")
+
+
+def _tmdb_id(film_id: str, value: object) -> int | None:
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+        raise CatalogError(f"{film_id}: tmdb id must be a positive integer")
+    return value
 
 
 def _film_id(value: object) -> str:

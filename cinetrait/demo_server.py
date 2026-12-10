@@ -6,6 +6,7 @@ Bind address is loopback only. The process does not call a movie API.
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,8 @@ from cinetrait.mixer import (
 )
 from cinetrait.mixer import run_mix
 from cinetrait.synthetic_catalog import synthetic_catalog
+from cinetrait.tmdb import ATTRIBUTION
+from cinetrait.tmdb_cache import default_cache_path, fresh_record, load_cache
 
 MAX_BODY_BYTES = 64_000
 PAGE_PATH = Path(__file__).resolve().parent / "demo_page.html"
@@ -58,19 +61,33 @@ def demo_request() -> dict[str, Any]:
     }
 
 
-def catalog_payload(name: str) -> dict[str, Any]:
+def catalog_payload(
+    name: str,
+    *,
+    cache_path: Path | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
     catalog, _runtimes = _catalog(name)
+    moment = now or datetime.now()
+    cache = load_cache(cache_path or default_cache_path())
     return {
         "name": name,
+        "attribution": ATTRIBUTION,
         "traits": list(RUBRIC_TRAITS),
         "films": [
-            {"id": film.film_id, "title": film.title, "year": film.year}
+            {
+                "id": film.film_id,
+                "title": film.title,
+                "year": film.year,
+                "tmdb_id": film.tmdb_id,
+                "tmdb": _public_display(fresh_record(cache.get(film.film_id), moment), film.tmdb_id),
+            }
             for film in catalog.films
         ],
     }
 
 
-def mix_from_payload(payload: Any) -> dict[str, Any]:
+def mix_from_payload(payload: Any, *, cache_path: Path | None = None, now: datetime | None = None) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise MixError("mix must be an object")
     name = payload.get("catalog")
@@ -107,8 +124,15 @@ def mix_from_payload(payload: Any) -> dict[str, Any]:
         notice=notice,
         preview_drafts=preview_drafts,
     )
+    moment = now or datetime.now()
+    cache = load_cache(cache_path or default_cache_path())
+    displays = {
+        film.film_id: _public_display(fresh_record(cache.get(film.film_id), moment), film.tmdb_id)
+        for film in catalog.films
+    }
     return {
         "notice": result.notice,
+        "attribution": ATTRIBUTION,
         "rows": [
             {
                 "film_id": row.film_id,
@@ -140,9 +164,35 @@ def mix_from_payload(payload: Any) -> dict[str, Any]:
                     for item in row.contributions
                 ],
                 "uncertainty": list(row.uncertainty),
+                "tmdb": displays.get(row.film_id, _public_display(None, None)),
             }
             for row in result.rows
         ],
+    }
+
+
+def _public_display(record, fallback_id: int | None) -> dict[str, Any]:
+    """Display fields only. They are not passed to the scorer."""
+    if record is None:
+        return {
+            "tmdb_id": fallback_id,
+            "title": None,
+            "year": None,
+            "runtime": None,
+            "genres": [],
+            "cast": [],
+            "director": None,
+            "poster_url": None,
+        }
+    return {
+        "tmdb_id": record.tmdb_id,
+        "title": record.title,
+        "year": record.year,
+        "runtime": record.runtime,
+        "genres": list(record.genres),
+        "cast": list(record.cast),
+        "director": record.director,
+        "poster_url": record.poster_url(),
     }
 
 

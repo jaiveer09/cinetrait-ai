@@ -4,6 +4,10 @@
 - Date: 30 November 2026
 - Decision owner: Product owner
 
+## Supersession
+
+On 10 December 2026 the product owner allowed TMDB display metadata for this personal, non-commercial project. That part of this record is superseded by [0003-tmdb-display-metadata](0003-tmdb-display-metadata.md). Trait scores stay original. TMDB text is not sent to a model, embedded, or used as an evaluation set. The decision text below is the original record.
+
 ## Decision
 
 The first compatibility engine uses original, locally maintained data. No external movie API is required for that work.
