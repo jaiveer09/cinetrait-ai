@@ -119,6 +119,13 @@ def add_months(moment: datetime, months: int) -> datetime:
     return moment.replace(year=year, month=month, day=day)
 
 
+def years_close(seed_year: int, tmdb_year: int | None, *, slack: int = 1) -> bool:
+    """TMDB's release year can sit a year off the catalog year."""
+    if tmdb_year is None:
+        return False
+    return abs(seed_year - tmdb_year) <= slack
+
+
 def is_fresh(fetched_at: str, now: datetime) -> bool:
     """True until the record is older than six calendar months."""
     try:
@@ -206,9 +213,9 @@ class TmdbClient:
                 continue
             release = item.get("release_date") or ""
             movie_id = item.get("id")
+            release_year = int(release[:4]) if isinstance(release, str) and len(release) >= 4 and release[:4].isdigit() else None
             if (
-                isinstance(release, str)
-                and release.startswith(str(year))
+                years_close(year, release_year)
                 and isinstance(movie_id, int)
                 and not isinstance(movie_id, bool)
             ):

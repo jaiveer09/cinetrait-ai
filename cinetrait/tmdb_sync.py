@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Mapping
 
 from cinetrait.catalog import Film, load_seed
-from cinetrait.tmdb import DisplayRecord, TmdbClient, TmdbError, credentials_from_env
+from cinetrait.tmdb import DisplayRecord, TmdbClient, TmdbError, credentials_from_env, years_close
 from cinetrait.tmdb_cache import default_cache_path, fresh_record, load_cache, save_cache
 
 
@@ -51,7 +51,7 @@ def sync_catalog(
 def _fetch(client: TmdbClient, film: Film) -> DisplayRecord | None:
     if film.tmdb_id is not None:
         record = client.movie(film.tmdb_id)
-        if record is not None and record.year == film.year:
+        if record is not None and years_close(film.year, record.year):
             return record
     return client.search_movie(film.title, film.year)
 

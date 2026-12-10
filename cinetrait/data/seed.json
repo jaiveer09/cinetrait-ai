@@ -96,7 +96,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 961
     },
     {
       "id": "modern-times",
@@ -586,7 +587,7 @@
           "rubric_version": "0.1"
         }
       ],
-      "tmdb_id": 714
+      "tmdb_id": 1092
     },
     {
       "id": "all-about-eve",
@@ -1859,7 +1860,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 15121
     },
     {
       "id": "2001-a-space-odyssey",

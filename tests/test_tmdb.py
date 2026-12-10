@@ -88,6 +88,30 @@ def test_cache_is_stale_after_six_months():
     assert is_fresh("not-a-date", datetime(2026, 1, 1)) is False
 
 
+def test_search_accepts_a_release_year_one_off():
+    def http(url, headers):
+        if "/search/" in url:
+            return 200, json.dumps({"results": [{"id": 289, "release_date": "1943-01-23"}]}).encode()
+        return 200, json.dumps(_movie(289, "Casablanca", 1943)).encode()
+
+    client = TmdbClient(TmdbCredentials(api_key="k"), http=http, now=lambda: datetime(2026, 12, 10))
+    found = client.search_movie("Casablanca", 1942)
+    assert found is not None and found.tmdb_id == 289 and found.year == 1943
+
+
+def test_hard_coded_id_allows_a_one_year_release_difference():
+    def http(url, headers):
+        assert "/movie/289" in url
+        return 200, json.dumps(_movie(289, "Casablanca", 1943, 102)).encode()
+
+    client = TmdbClient(TmdbCredentials(api_key="k"), http=http, now=lambda: datetime(2026, 12, 10))
+    film = Film("casablanca", "Casablanca", 1942, (), 289)
+    updated, notes = sync_catalog((film,), client=client, cache={}, now=datetime(2026, 12, 10))
+    assert updated["casablanca"].tmdb_id == 289
+    assert updated["casablanca"].year == 1943
+    assert any("stored" in note for note in notes)
+
+
 def test_sync_searches_when_the_hard_coded_id_has_the_wrong_year():
     calls = []
 
