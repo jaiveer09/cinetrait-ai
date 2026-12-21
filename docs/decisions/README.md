@@ -13,5 +13,6 @@ Accepted decisions for CineTrait AI. New information gets a new record. An accep
 | [0006](0006-project-location.md) | Repository lives in the Career Development folder | Accepted 30 November 2026 |
 | [0007](0007-draft-seed-annotations.md) | First seed annotations are AI drafts pending owner review | Accepted 8 December 2026 |
 | [0008](0008-three-agent-skills.md) | Three project skills: Lead Software Engineer, QA, and Product Owner | Waiting for owner review |
+| [0009](0009-cinema-demo-page.md) | Cinema demo page, select list, and mix films kept out of recommendations | Waiting for owner review |
 
 Naming is closed. Do not open a new naming study unless the product owner decides to make the application commercial.

@@ -142,7 +142,7 @@ def test_page_shows_tmdb_attribution_and_runs_without_posters():
     page = open("cinetrait/demo_page.html", encoding="utf-8").read()
     assert "This product uses the TMDB API but is not endorsed or certified by TMDB." in page
     assert "themoviedb.org" in page
-    assert "Pick movies you love" in page
+    assert "Select movies you love" in page
     assert "Adjust the mix" in page
     assert "See your matches and why" in page
     payload = catalog_payload("seed", cache_path=tmp_missing())
@@ -174,7 +174,7 @@ def test_ranking_ignores_tmdb_fields(tmp_path):
         "/poster.jpg",
         "2026-12-01T00:00:00",
     )
-    save_cache(tmp_path / "tmdb-display.json", {"casablanca": record})
+    save_cache(tmp_path / "tmdb-display.json", {"citizen-kane": record})
     payload = mix_from_payload(
         {
             "catalog": "seed",
@@ -190,11 +190,12 @@ def test_ranking_ignores_tmdb_fields(tmp_path):
     assert [(row.film_id, row.raw, row.display) for row in plain.rows] == [
         (row["film_id"], row["raw"], row["display"]) for row in payload["rows"]
     ]
-    casablanca = next(row for row in payload["rows"] if row["film_id"] == "casablanca")
-    assert casablanca["title"] == "Casablanca"
-    assert casablanca["tmdb"]["title"] == "Wrong Title"
-    assert casablanca["tmdb"]["runtime"] == 1
-    assert "overview" not in casablanca["tmdb"]
+    kane = next(row for row in payload["rows"] if row["film_id"] == "citizen-kane")
+    assert kane["title"] == "Citizen Kane"
+    assert kane["tmdb"]["title"] == "Wrong Title"
+    assert kane["tmdb"]["runtime"] == 1
+    assert "overview" not in kane["tmdb"]
+    assert all(row["film_id"] not in {"casablanca", "the-godfather", "psycho"} for row in payload["rows"])
 
 
 def test_client_without_credentials_returns_nothing():

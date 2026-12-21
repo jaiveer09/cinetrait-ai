@@ -45,7 +45,7 @@ From the repository root, after the scoring-test install:
 .venv/bin/python -m cinetrait.demo_server
 ```
 
-Open http://127.0.0.1:8765/ . The page opens on the project seed and explains each ranked score from the stored trait levels. Draft scores stay labeled. "Run the specification demo" uses synthetic fixtures. The process binds to loopback only.
+Open http://127.0.0.1:8765/ . The page opens on Select movies. Search or scroll the list, mix traits, and read ranked matches. Movies picked for the mix stay out of the recommendations. Draft scores stay labeled. "Try a sample mix" uses made-up sample titles. The process binds to loopback only.
 
 To show TMDB posters, set `TMDB_API_KEY` or `TMDB_READ_ACCESS_TOKEN` and refresh the local cache first:
 
