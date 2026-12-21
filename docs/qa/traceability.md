@@ -67,4 +67,12 @@ TMDB display tests ran on 10 December 2026 in the same command. Result: 80 passe
 
 The three-skill process change on 21 December 2026 did not add formula tests. The full suite was rerun after that docs change. Command: `.venv/bin/python -m pytest -q` with Python 3.12.3 and pytest 9.2.0. Result: 72 passed. This run is not an acceptance review.
 
+The 10 December review fixes and cinema demo page added mixer and page cases. Command: `.venv/bin/python -m pytest -q` with Python 3.12.3 and pytest 9.2.0. Result: 85 passed. This run is not an acceptance review.
+
+| Feature | Decision | Test | Status |
+| --- | --- | --- | --- |
+| CM-001 | Owner review, 10 December 2026 | `tests/test_mixer.py::test_movies_picked_for_the_mix_are_not_recommended` | Run 21 December 2026; acceptance review open |
+| CM-001 | Owner review, 10 December 2026 | `tests/test_mixer.py::test_http_mix_omits_movies_picked_for_the_mix` | Run 21 December 2026; acceptance review open |
+| CM-001 | Owner review, 10 December 2026 | `tests/test_mixer.py::test_page_has_plain_wording_and_a_searchable_movie_list` | Run 21 December 2026; acceptance review open |
+
 V1.1 and V1.2 rows are omitted until those versions are approved for work.

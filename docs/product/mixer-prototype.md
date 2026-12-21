@@ -1,62 +1,69 @@
 # CineTrait AI demo
 
 Status: implemented, acceptance review open.
-Issue: DAT-93. Parent feature: CM-001.
+Issue: DAT-93, with the 10 December review fixes and the later cinema-page request.
+Parent feature: CM-001.
 Build order: this is the mixer prototype. The React application waits for frontend integration.
 
 ## Viewer outcome
 
-A person chooses traits from catalog films, sets a positive weight on each, and may set one runtime limit. The page lists every catalog title in one of three groups: ranked, removed by the constraint, or insufficient data. The numbers are the scoring module's raw total, maximum, and display score.
+A person searches or scrolls a movie list, picks films, chooses traits from those films, sets a positive weight on each, and may set one runtime limit. The page lists remaining catalog titles in one of three groups: matches, left out by the runtime limit, or not enough information. Movies picked for the mix do not appear in those groups. The numbers are the scoring module's raw total, maximum, and display score. The page shows the display score.
 
 ## Journey
 
-1. Open the local page.
-2. The specification demo is selected: three traits from Fixture North, weights 40, 35, and 25, runtime 90 to 140 minutes.
-3. Read Fixture Harbor as compatibility score 88, weighted match 440 of 500.
-4. Read Fixture Gale under removed titles. It has no score.
-5. Read Fixture Drift under insufficient data. It has no score.
-6. Open the project seed. The page previews the draft levels, labels each ranked card "Draft scores, pending owner review," and still refuses to call those drafts reviewed facts. Without that preview flag, the same films are not ranked.
+1. Open the local page on Select movies.
+2. Search or scroll. Each row shows a poster or placeholder, the name, and the year.
+3. Pick one or more movies, then open Mix traits and set traits, weights, and an optional runtime limit.
+4. Find matches. Read a ranked movie as a compatibility score. Open "Why this score" for the stored trait breakdown.
+5. Confirm a movie outside the runtime limit is left out, with no score.
+6. Confirm a movie with a missing reviewed trait is not ranked.
+7. Try a sample mix. Fixture Harbor still scores 88. Fixture North, the picked sample title, is absent from the recommendations.
 
-The synthetic titles are fixtures. They are labeled as fixtures. They are not claims about real films.
+The sample titles are made-up examples. They are not claims about real movies.
 
 ## Copy
 
-- A ranked row says "Compatibility score" and "Weighted match", and shows raw and maximum.
-- A removed row says it was removed before ranking. It is not given a rank or a zero score.
+- A ranked row says "Compatibility score" and the display integer. Raw and maximum stay in the stored result and in tests.
+- The score breakdown is behind "Why this score".
+- Draft status appears once on the card as "Draft scores, pending owner review."
+- Uncertainty is one line.
+- A left-out row says it was left out. It is not given a rank or a zero score.
 - An insufficient row says it is not ranked.
-- The page says the score is a weighted match on rubric 0.1 and is not a probability of enjoyment.
+- The page says the score is a weighted match to the traits the viewer picked and is not a probability of enjoyment.
 - The page title and header say CineTrait AI. The subtitle is "Mix your movie DNA".
-- A ranked entry shows the display integer from the server as a large numeral. The page does not divide raw by maximum. That numeral is the compatibility score, not a trait level. Pacing and realism are not drawn as bars where a higher value is a better film.
+- Developer labels such as "project seed", "synthetic fixtures", and "Run the specification demo" stay off the page.
+- A ranked entry shows the display integer from the server as a large numeral. The page does not divide raw by maximum. That numeral is the compatibility score, not a trait level.
 
 ## Acceptance criteria
 
 1. The viewer can select one or more traits, a source film, a positive weight, and one optional runtime limit.
 2. Ranked titles use `score_candidate`. The specification candidate returns raw 440, maximum 500, and display 88.
 3. An unselected trait does not change that raw score.
-4. A title that fails the runtime limit is listed as removed, with no rank and no score.
+4. A title that fails the runtime limit is listed as left out, with no rank and no score.
 5. A selected trait with no reviewed level is insufficient data, not a partial score.
 6. Proportional weights 8, 7, and 5 produce the same ratio as 40, 35, and 25.
 7. Only films in the chosen catalog are returned. An unknown title is an error, not a recommendation.
-8. The project seed mix returns all 26 films as insufficient data and no display score.
-9. The page does not embed the specification score, and the server does not call a movie API.
+8. Movies picked for the mix are omitted from the result rows.
+9. Without the preview flag, the movie-list mix returns the unpicked films as insufficient data and no display score.
+10. The page does not embed the specification score, and the server does not call a movie API.
 
 ## States
 
 | State | What the viewer sees |
 | --- | --- |
-| Ranked | Program number, title, year, the returned display score as a large numeral, and the statement |
-| Removed | Program dash, stamp "Removed", no score numeral, and the removal sentence |
-| Insufficient data | Program dash, stamp "Not ranked", no score numeral, and the not-ranked sentence |
+| Ranked | Poster, title, year, the returned display score as a large numeral, one draft stamp when needed, and a collapsed "Why this score" |
+| Left out | Poster, title, year, stamp "Left out", no score numeral, and the left-out sentence |
+| Insufficient data | Poster, title, year, stamp "Not ranked", no score numeral, and the not-ranked sentence |
 | No titles in a group | A sentence that the group is empty |
 | Request rejected | The error text, and the previous groups are left as they were until a later success replaces them |
 
 ## Visual pattern
 
-The local page is the design artifact. It is set like a printed repertory program: off-white paper, ink text, one red, a serif for titles, and Courier for labels. No font or stylesheet is loaded from a network. Results are a single ruled list, not a card grid. Draft and mismatch labels are stamp-like. Below 720 pixels the list loses its stagger and the score sits under the title.
+The local page is the design artifact. It keeps the hand-made printed look: off-white paper, ink text, one red, a serif for titles, and Courier for labels. Cinema details are a ticket-stub header, film-strip edges, and a velvet page surround. Each step sits in a light tinted block. No font or stylesheet is loaded from a network. No gradient, glow, or glass panel is used. Below 720 pixels the tabs and buttons stack, and the score sits under the title.
 
 ## What this slice does not do
 
-It does not draft trait levels for real films. It does not add React, Tailwind, PostgreSQL, or an account. It does not explain each trait's contribution. That is CM-003.
+It does not draft trait levels for real films. It does not add React, Tailwind, PostgreSQL, or an account.
 
 ## Security review
 
@@ -81,18 +88,8 @@ No security defect was opened.
 
 Planned recommendation-relevance judgments are still unmeasured. They need the product owner.
 
-Measured on 7 December 2026, separate from relevance:
-
-```text
-.venv/bin/python -c "from cinetrait.catalog import load_seed; from cinetrait.mixer import TraitChoice, run_mix; result = run_mix(load_seed(), (TraitChoice('narrative complexity', 'casablanca', 40), TraitChoice('emotional depth', 'the-godfather', 35), TraitChoice('psychological tension', 'psycho', 25))); print(len(result.rows), sum(row.display is not None for row in result.rows))"
-```
-
-Observed output: `26 0`.
-
-The seed mix is not fit for ranking. Zero display scores means the titles were withheld, not that they matched at zero.
-
 ## Accessibility
 
-Checked on the program page: trait choices are buttons with `aria-pressed`, film and weight controls have visible labels, result groups are headings, and draft, mismatch, removed, and not-ranked states are written out, not conveyed by color alone. The large score numeral is hidden from assistive tech because the statement already speaks the number. `:focus-visible` draws a red outline. `prefers-reduced-motion` straightens the stamp tilt and the extra rule.
+Checked on the earlier program page: trait choices are buttons with `aria-pressed`, film and weight controls have visible labels, result groups are headings, and draft, mismatch, removed, and not-ranked states are written out, not conveyed by color alone. The large score numeral is hidden from assistive tech because the statement already speaks the number. `:focus-visible` draws a red outline. `prefers-reduced-motion` straightens the stamp tilt.
 
-Contrast was calculated with the WCAG relative-luminance formula on 8 December 2026, not with a browser audit tool. Ink `#1c140f` on paper `#f4efe2` is 15.82:1. Muted `#3f342c` on that paper is 10.52:1. Red `#9e1b16` on the paper, and paper on that red, are both 6.98:1. Those pairs are above 4.5:1. A full WCAG audit was not performed. A screenshot was not taken; the owner runs this page locally.
+Contrast was calculated with the WCAG relative-luminance formula. On 21 December 2026 the new section tints were included: ink on the ticket, mix, ranked, left-out, and held blocks is above 12:1; muted text on those blocks is above 8:1; red on those blocks is above 5.7:1. A full WCAG audit was not performed. A screenshot was not taken; the owner runs this page locally.

@@ -80,7 +80,8 @@ def test_withheld_titles_explain_without_a_partial_score():
     assert gale.raw is None
     assert drift.contributions == ()
     assert drift.raw is None
-    assert any("emotional depth" in line and "draft" in line for line in drift.uncertainty)
+    assert len(drift.uncertainty) == 1
+    assert "draft" in drift.uncertainty[0] or "not reviewed" in drift.uncertainty[0]
     assert all("contributes" not in line for line in drift.uncertainty)
 
 
@@ -104,7 +105,8 @@ def test_runtime_limit_is_inclusive_and_a_missing_runtime_is_removed():
     )
     assert row(on_the_limit, "fixture-harbor").status is RankStatus.RANKED
     assert row(on_the_limit, "fixture-harbor").display == 88
-    assert row(on_the_limit, "fixture-north").status is RankStatus.EXCLUDED
+    assert row(on_the_limit, "fixture-gale").status is RankStatus.EXCLUDED
+    assert all(item.film_id != "fixture-north" for item in on_the_limit.rows)
 
     missing = dict(runtimes)
     del missing["fixture-gale"]
@@ -120,6 +122,7 @@ def test_runtime_limit_is_inclusive_and_a_missing_runtime_is_removed():
     assert gale.display is None
     assert "no stored runtime" in gale.statement
     assert row(withheld, "fixture-harbor").display == 88
+    assert all(item.film_id != "fixture-north" for item in withheld.rows)
 
 
 def test_failed_runtime_constraint_removes_the_title_before_ranking():
@@ -131,7 +134,7 @@ def test_failed_runtime_constraint_removes_the_title_before_ranking():
     assert gale.raw is None
     assert gale.display is None
     assert gale.reason == "constraint"
-    assert "Removed before ranking" in gale.statement
+    assert "Left out" in gale.statement
     assert harbor.display == 88
 
 
@@ -192,7 +195,6 @@ def test_opposite_level_is_included_in_the_scoring_result():
 def test_only_catalog_titles_are_returned_and_unknown_films_are_rejected():
     result = spec_result()
     assert {item.film_id for item in result.rows} == {
-        "fixture-north",
         "fixture-harbor",
         "fixture-gale",
         "fixture-drift",
@@ -200,6 +202,7 @@ def test_only_catalog_titles_are_returned_and_unknown_films_are_rejected():
         "fixture-humor-high",
         "fixture-opposite",
     }
+    assert "fixture-north" not in {item.film_id for item in result.rows}
     catalog, runtimes = synthetic_catalog()
     with pytest.raises(MixError, match="unknown film ghost-title"):
         run_mix(
@@ -245,8 +248,10 @@ def test_draft_preview_matches_the_scoring_module():
         expected.score.maximum,
         expected.score.display,
     )
+    assert all(item.film_id != "casablanca" for item in preview.rows)
     plain = run_mix(catalog, (TraitChoice("narrative complexity", "casablanca", 40),))
     assert all(item.display is None and item.draft_preview is False for item in plain.rows)
+    assert all(item.film_id != "casablanca" for item in plain.rows)
 
 
 def test_project_seed_rows_are_insufficient_data_without_scores():
@@ -257,8 +262,9 @@ def test_project_seed_rows_are_insufficient_data_without_scores():
         TraitChoice("psychological tension", "psycho", 25),
     )
     result = run_mix(catalog, choices)
-    assert len(result.rows) == 26
-    assert {row.title for row in result.rows} == {film.title for film in catalog.films}
+    picked = {"casablanca", "the-godfather", "psycho"}
+    assert len(result.rows) == 23
+    assert {row.film_id for row in result.rows} == {film.film_id for film in catalog.films} - picked
     assert all(item.status is RankStatus.INSUFFICIENT_DATA for item in result.rows)
     assert all(item.rank is None and item.raw is None and item.display is None for item in result.rows)
     assert all(item.reason == "source_unreviewed" for item in result.rows)
@@ -298,13 +304,13 @@ def test_ranked_rows_are_ordered_and_withheld_rows_have_no_rank():
     result = spec_result()
     ranked = [item for item in result.rows if item.status is RankStatus.RANKED]
     assert [item.rank for item in ranked] == list(range(1, len(ranked) + 1))
-    assert ranked[0].film_id == "fixture-north"
-    assert ranked[0].display == 100
+    assert ranked[0].display == 88
     assert [item.film_id for item in ranked if item.display == 88] == [
         "fixture-harbor",
         "fixture-humor-high",
         "fixture-humor-low",
     ]
+    assert all(item.film_id != "fixture-north" for item in ranked)
     assert all(item.rank is None for item in result.rows if item.status is not RankStatus.RANKED)
 
 
@@ -353,13 +359,17 @@ def test_http_seed_preview_ranks_drafts_and_labels_them():
             ],
         }
     )
-    assert len(payload["rows"]) == 26
-    assert "Casablanca" in {item["title"] for item in payload["rows"]}
+    assert len(payload["rows"]) == 23
+    titles = {item["title"] for item in payload["rows"]}
+    assert "Casablanca" not in titles
+    assert "The Godfather" not in titles
+    assert "Psycho" not in titles
     assert "Draft scores, pending owner review" in payload["notice"]
     ranked = [item for item in payload["rows"] if item["status"] == "ranked"]
     assert ranked
     assert all(item["draft_preview"] is True and item["display"] is not None for item in ranked)
-    assert all("pending owner review" in item["statement"] for item in ranked)
+    assert all(item["statement"] == f"Compatibility score {item['display']}." for item in ranked)
+    assert all(len(item["uncertainty"]) <= 1 for item in ranked)
     withheld = mix_from_payload(
         {
             "catalog": "seed",
@@ -369,6 +379,7 @@ def test_http_seed_preview_ranks_drafts_and_labels_them():
         }
     )
     assert all(item["status"] == "insufficient_data" and item["display"] is None for item in withheld["rows"])
+    assert all(item["film_id"] != "casablanca" for item in withheld["rows"])
 
 
 def test_favicon_does_not_404():
@@ -389,10 +400,15 @@ def test_http_page_names_cinetrait_and_does_not_score_itself():
     assert "not a probability of enjoyment" in page
     assert "Draft scores, pending owner review" in page
     assert "440" not in page
-    assert "Removed by a constraint" in page
+    assert "Left out by a runtime limit" in page
     assert "score-mark" in page
     assert "row.display" in page
     assert "Why this score" in page
+    assert "project seed" not in page.lower()
+    assert "synthetic fixtures" not in page.lower()
+    assert "specification demo" not in page.lower()
+    assert "Search movies" in page
+    assert "Select movies" in page
     assert "5 - abs" not in page
     assert "fonts.googleapis" not in page
     assert "cdn." not in page
@@ -404,6 +420,62 @@ def test_startup_message_names_cinetrait_ai():
     source = Path("cinetrait/demo_server.py").read_text(encoding="utf-8")
     assert "CineTrait AI at" in source
     assert "Movie DNA Mixer" not in source
+
+
+def test_movies_picked_for_the_mix_are_not_recommended():
+    result = spec_result()
+    assert all(item.film_id != "fixture-north" for item in result.rows)
+    catalog, runtimes = synthetic_catalog()
+    mixed = run_mix(
+        catalog,
+        (
+            TraitChoice("narrative complexity", "fixture-north", 40),
+            TraitChoice("emotional depth", "fixture-harbor", 35),
+        ),
+        runtime_minutes=runtimes,
+    )
+    ids = {item.film_id for item in mixed.rows}
+    assert "fixture-north" not in ids
+    assert "fixture-harbor" not in ids
+    assert "fixture-gale" in ids
+    harbor = row(spec_result(), "fixture-harbor")
+    assert (harbor.raw, harbor.maximum, harbor.display) == (440, 500, 88)
+
+
+def test_http_mix_omits_movies_picked_for_the_mix():
+    payload = _post(
+        "/api/mix",
+        {
+            "catalog": "seed",
+            "preview_drafts": True,
+            "choices": [
+                {"trait": "narrative complexity", "source_film_id": "casablanca", "weight": 40},
+                {"trait": "emotional depth", "source_film_id": "the-godfather", "weight": 35},
+                {"trait": "psychological tension", "source_film_id": "psycho", "weight": 25},
+            ],
+        },
+    )
+    ids = {item["film_id"] for item in payload["rows"]}
+    assert ids.isdisjoint({"casablanca", "the-godfather", "psycho"})
+    assert "citizen-kane" in ids
+    ranked = [item for item in payload["rows"] if item["status"] == "ranked"]
+    assert ranked
+    assert all(len(item["uncertainty"]) == 1 for item in ranked)
+    assert all("Weighted match" not in item["statement"] for item in ranked)
+
+
+def test_page_has_plain_wording_and_a_searchable_movie_list():
+    page = _get("/")
+    lowered = page.lower()
+    assert "project seed" not in lowered
+    assert "synthetic fixtures" not in lowered
+    assert "run the specification demo" not in lowered
+    assert "weighted match 440" not in lowered
+    assert "search movies" in lowered
+    assert "movie-search" in page
+    assert "poster, name, and year" in lowered
+    assert "CineTrait AI" in page
+    assert "Mix your movie DNA" in page
 
 
 def test_http_rejects_an_unknown_catalog_and_an_oversized_body():

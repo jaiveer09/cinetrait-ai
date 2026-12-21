@@ -28,15 +28,14 @@ MAX_BODY_BYTES = 64_000
 PAGE_PATH = Path(__file__).resolve().parent / "demo_page.html"
 
 _SEED_NOTICE = (
-    "Draft scores, pending owner review. These levels were written for this "
-    "project and are not reviewed facts. The compatibility score is a weighted "
-    "match to selected trait levels on rubric 0.1. It is not a probability of "
-    "enjoyment."
+    "Draft scores, pending owner review. These trait levels are not reviewed "
+    "facts yet. The compatibility score is a weighted match to the traits you "
+    "picked. It is not a probability of enjoyment."
 )
 _FIXTURE_NOTICE = (
-    "These titles are synthetic fixtures, not real films. "
-    "The compatibility score is a weighted match to the selected trait levels "
-    "on rubric 0.1. It is not a probability of enjoyment."
+    "These sample titles are made-up examples, not real movies. "
+    "The compatibility score is a weighted match to the traits you picked. "
+    "It is not a probability of enjoyment."
 )
 
 
