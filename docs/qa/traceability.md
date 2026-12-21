@@ -65,4 +65,6 @@ TMDB display tests ran on 10 December 2026 in the same command. Result: 80 passe
 | CM-003 | PRD, scoring spec | `tests/test_mixer.py::test_ranked_explanation_cites_stored_levels_and_sums_to_raw` | Run 8 December 2026; acceptance review open |
 | CM-003 | PRD | `tests/test_mixer.py::test_withheld_titles_explain_without_a_partial_score` | Run 8 December 2026; acceptance review open |
 
+The three-skill process change on 21 December 2026 did not add formula tests. The full suite was rerun after that docs change. Command: `.venv/bin/python -m pytest -q` with Python 3.12.3 and pytest 9.2.0. Result: 72 passed. This run is not an acceptance review.
+
 V1.1 and V1.2 rows are omitted until those versions are approved for work.

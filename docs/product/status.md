@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 7 December 2026.
+Updated: 21 December 2026.
 
 ## Phase
 
@@ -18,7 +18,7 @@ DAT-93 and DAT-80 are accepted. TMDB display metadata is the current slice: post
 - The seed catalog loader is in `cinetrait/catalog.py`. The identity seed is `cinetrait/data/seed.json`: 26 English-language films. Each trait now has a draft, AI-written level pending owner review. See [ADR-0007](../decisions/0007-draft-seed-annotations.md). The spec is [the seed catalog](../ai/seed-catalog.md). On 7 December 2026, `.venv/bin/python -m pytest -q` reported 50 passed (Python 3.12.3, pytest 9.2.0). That run does not accept the issue.
 - The mixer prototype is in `cinetrait/mixer.py`, with a loopback page in `cinetrait/demo_server.py`. The spec is [the mixer prototype](mixer-prototype.md). Real seed films are returned as insufficient data. The specification demo uses synthetic fixtures. The pytest result for this slice is in traceability. This pass does not accept the issue.
 - Cursor CLI commit and pull-request attribution are set to off in the user CLI config.
-- Twelve project Agent Skills are in `.cursor/skills/`. Usage is in [the skill guide](../engineering/agent-skills.md). [DAT-100](https://linear.app/data-leakage-project/issue/DAT-100/set-up-project-agent-skills-for-the-twelve-roles) tracks the setup and is not accepted by the implementation pass.
+- Three project Agent Skills are in `.cursor/skills/`: Lead Software Engineer, QA, and Product Owner. Usage is in [the skill guide](../engineering/agent-skills.md). See [ADR-0008](../decisions/0008-three-agent-skills.md). [DAT-100](https://linear.app/data-leakage-project/issue/DAT-100/set-up-project-agent-skills-for-the-twelve-roles) tracked the earlier twelve-role setup and is not accepted by this implementation pass.
 
 ## Not done
 
@@ -27,6 +27,7 @@ DAT-93 and DAT-80 are accepted. TMDB display metadata is the current slice: post
 - Human acceptance of the DAT-93 mixer prototype. The product owner still has to run the demo before that issue is Done.
 - Acceptance review of DAT-77. The implementation pass does not close the issue.
 - Acceptance review of the Agent Skills setup on DAT-100.
+- Human review of the three-skill layout in ADR-0008. This implementation pass does not accept that change.
 - Team statuses In Review and QA / Testing. Linear has Backlog, Todo, In Progress, Done, and Canceled. The GitHub App for Linear is not installed.
 - The Cursor desktop attribution toggle has not been confirmed. The supported file change is the CLI config. Commits are still inspected for attribution trailers.
 - The mixer prototype, the web application, the database, containers, and CI.
