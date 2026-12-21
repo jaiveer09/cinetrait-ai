@@ -15,7 +15,7 @@ Implement one feature slice at a time. A slice includes the specification check,
 
 ## Reviews
 
-Implementation and QA review stay distinct. The person or pass that writes a change does not also declare it accepted. Record defects in the defect log rather than only in chat.
+Implementation, QA code-quality review, and acceptance stay distinct. The person or pass that writes a change does not also declare it accepted. Lead Software Engineer checks that the feature works. QA checks the quality of the code. The human product owner's review is the real acceptance. Record defects in the defect log rather than only in chat.
 
 ## Dependencies
 

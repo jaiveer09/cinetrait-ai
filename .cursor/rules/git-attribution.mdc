@@ -15,3 +15,4 @@ On this machine the identity is `jaiveer09` and `jaiveerkapadia18@gmail.com`. Co
 - Do not force-push or skip hooks unless the product owner explicitly approves.
 - After a commit, check `git log -1`. If an AI trailer is present, stop and ask before rewriting the commit.
 - Commit messages explain why, in plain technical language.
+- Lead Software Engineer delivers the authorized change. Delivery does not accept the product change.

@@ -11,7 +11,7 @@
 | [engineering/git-standards.md](engineering/git-standards.md) | Branches, commits, and attribution |
 | [engineering/coding-standards.md](engineering/coding-standards.md) | Standards for the first code |
 | [engineering/architecture.md](engineering/architecture.md) | Approved technical boundaries |
-| [engineering/agent-skills.md](engineering/agent-skills.md) | Role skills, selection, and handoffs |
+| [engineering/agent-skills.md](engineering/agent-skills.md) | Lead Software Engineer, QA, and Product Owner skills, selection, and handoffs |
 | [ai/scoring-spec.md](ai/scoring-spec.md) | Deterministic compatibility formula |
 | [ai/attribute-rubric.md](ai/attribute-rubric.md) | Trait definitions and review process |
 | [ai/seed-catalog.md](ai/seed-catalog.md) | Local seed of titles and years, and annotation validation |
