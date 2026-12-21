@@ -176,9 +176,40 @@
       transform-origin: left center;
     }
     .listing:nth-child(even) { margin-left: 1.6rem; }
+    .step { margin-right: 0.35rem; color: var(--red); font-family: "Courier New", Courier, ui-monospace, monospace; }
+    .picker { display: flex; flex-wrap: wrap; gap: 0.8rem 0.9rem; margin: 0.6rem 0 1.2rem; }
+    .poster-pick {
+      width: 6.4rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+    }
+    .poster-frame {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border: 1px solid var(--ink);
+      background: #efe6d4;
+      overflow: hidden;
+    }
+    .poster-pick[aria-pressed="true"] .poster-frame { outline: 3px solid var(--red); outline-offset: 3px; }
+    .poster-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .poster-placeholder {
+      display: flex;
+      align-items: flex-end;
+      box-sizing: border-box;
+      height: 100%;
+      padding: 0.35rem;
+      font-size: 0.78rem;
+      line-height: 1.15;
+    }
+    .poster-pick .caption { display: block; margin-top: 0.3rem; font-family: Palatino, "Palatino Linotype", "Times New Roman", serif; font-size: 0.86rem; }
+    .listing-poster { width: 4.4rem; }
     .listing-head {
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: 4.4rem auto 1fr auto;
       gap: 0.8rem 1rem;
       align-items: start;
     }
@@ -233,14 +264,17 @@
     .explanation li { margin-top: 0.7rem; padding-top: 0.45rem; border-top: 1px dashed var(--ink); }
     .explanation p { margin: 0.3rem 0 0; }
     .empty { margin: 0.4rem 0 0; font-family: "Courier New", Courier, ui-monospace, monospace; }
+    .colophon { margin-top: 2.5rem; padding-top: 0.8rem; border-top: 1px solid var(--ink); }
+    .colophon p { margin: 0.4rem 0 0; font-family: "Courier New", Courier, ui-monospace, monospace; font-size: 0.82rem; max-width: 36rem; }
     @media (min-width: 720px) {
       .film-weight { grid-template-columns: 2fr 0.7fr; }
     }
     @media (max-width: 719px) {
       main { padding: 1.2rem 0.9rem 3rem; }
       .listing:nth-child(even) { margin-left: 0; }
-      .listing-head { grid-template-columns: auto 1fr; }
-      .score-mark { grid-column: 1 / -1; text-align: left; font-size: 2.8rem; }
+      .listing-head { grid-template-columns: 5rem 1fr; }
+      .score-mark, .rank { grid-column: 2; }
+      .score-mark { text-align: left; font-size: 2.8rem; }
       .actions button { flex: 1 1 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -257,7 +291,13 @@
     <p class="quiet">Beyond genres. Beyond recommendations.</p>
     </header>
     <p id="notice" class="notice">The compatibility score is a weighted match to the selected trait levels on rubric 0.1. It is not a probability of enjoyment.</p>
+    <p id="loading" class="quiet">Loading the program…</p>
 
+    <h2><span class="step">1</span> Pick movies you love</h2>
+    <div id="picker" class="picker"></div>
+
+    <h2><span class="step">2</span> Adjust the mix</h2>
+    <p id="mix-empty" class="empty">Pick at least one movie in step 1.</p>
     <form id="mix-form">
       <fieldset>
         <legend>Catalog</legend>
@@ -297,12 +337,22 @@
 
     <p id="error" class="error" hidden></p>
 
+    <h2><span class="step">3</span> See your matches and why</h2>
     <h2>Ranked</h2>
     <div id="ranked"></div>
     <h2>Removed by a constraint</h2>
     <div id="removed"></div>
     <h2>Insufficient data</h2>
     <div id="insufficient"></div>
+    <footer class="colophon">
+      <a href="https://www.themoviedb.org/" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 32" width="80" height="32" role="img" aria-label="The Movie Database">
+          <rect width="80" height="32" fill="#0d253f"/>
+          <text x="8" y="22" fill="#ffffff" font-family="Courier New, Courier, monospace" font-size="14">TMDB</text>
+        </svg>
+      </a>
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </footer>
   </main>
   <script>
     const traits = [];
@@ -313,6 +363,78 @@
     function selectedCatalog() {
       const checked = document.querySelector('input[name="catalog"]:checked');
       return checked ? checked.value : "synthetic";
+    }
+
+    function posterFrame(film) {
+      const frame = document.createElement("span");
+      frame.className = "poster-frame";
+      const tmdb = film.tmdb || film.display || {};
+      if (tmdb.poster_url) {
+        const image = document.createElement("img");
+        image.alt = "";
+        image.src = tmdb.poster_url;
+        image.addEventListener("error", () => {
+          image.remove();
+          frame.append(posterPlaceholder(film.title));
+        });
+        frame.append(image);
+      } else {
+        frame.append(posterPlaceholder(film.title));
+      }
+      return frame;
+    }
+
+    function posterPlaceholder(title) {
+      const span = document.createElement("span");
+      span.className = "poster-placeholder";
+      span.textContent = title;
+      return span;
+    }
+
+    function selectedFilmIds() {
+      return new Set([...choices.querySelectorAll(".film")].map((select) => select.value));
+    }
+
+    function renderPicker() {
+      const root = document.querySelector("#picker");
+      const loading = document.querySelector("#loading");
+      if (loading) {
+        loading.hidden = true;
+      }
+      root.replaceChildren();
+      const films = filmsByCatalog[selectedCatalog()] || [];
+      const selected = selectedFilmIds();
+      films.forEach((film) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "poster-pick";
+        button.setAttribute("aria-pressed", selected.has(film.id) ? "true" : "false");
+        button.setAttribute("aria-label", film.title);
+        const caption = document.createElement("span");
+        caption.className = "caption";
+        caption.textContent = film.title;
+        button.append(posterFrame(film), caption);
+        button.addEventListener("click", () => toggleFilm(film));
+        root.append(button);
+      });
+      const empty = document.querySelector("#mix-empty");
+      if (empty) {
+        empty.hidden = selected.size > 0;
+      }
+    }
+
+    function toggleFilm(film) {
+      const existing = [...choices.querySelectorAll(".choice")].filter((row) => {
+        return row.querySelector(".film").value === film.id;
+      });
+      if (existing.length) {
+        existing.forEach((row) => row.remove());
+      } else {
+        const used = [...choices.querySelectorAll('.chip[aria-pressed="true"]')].map((chip) => chip.textContent);
+        const next = traits.find((trait) => !used.includes(trait)) || traits[0];
+        addChoice({ trait: next, source_film_id: film.id, weight: 10 });
+      }
+      renderPicker();
     }
 
     function fillSelect(select, pairs, selectedValue) {
@@ -382,6 +504,7 @@
       filmWeight.append(filmLabel, weightLabel);
       row.append(traitLabel, chipGroup, filmWeight);
       choices.append(row);
+      renderPicker();
     }
 
     function refreshFilmOptions() {
@@ -545,17 +668,45 @@
         const rank = document.createElement("span");
         rank.className = "rank";
         rank.textContent = row.rank == null ? "—" : String(row.rank).padStart(2, "0");
+        const film = (filmsByCatalog[selectedCatalog()] || []).find((item) => item.id === row.film_id) || {
+          title: row.title,
+          tmdb: row.tmdb,
+        };
         const identity = document.createElement("div");
         const title = document.createElement("h3");
         title.textContent = row.title;
         const year = document.createElement("p");
         year.className = "meta";
         year.textContent = String(row.year);
+        identity.append(title, year);
+        const tmdb = film.tmdb || row.tmdb || {};
+        const creditBits = [];
+        if (tmdb.director) {
+          creditBits.push(tmdb.director);
+        }
+        if (typeof tmdb.runtime === "number") {
+          creditBits.push(`${tmdb.runtime} min`);
+        }
+        if (tmdb.genres && tmdb.genres.length) {
+          creditBits.push(tmdb.genres.join(", "));
+        }
+        if (creditBits.length) {
+          const credit = document.createElement("p");
+          credit.className = "meta";
+          credit.textContent = creditBits.join(" / ");
+          identity.append(credit);
+        }
+        if (tmdb.cast && tmdb.cast.length) {
+          const cast = document.createElement("p");
+          cast.className = "meta";
+          cast.textContent = tmdb.cast.join(", ");
+          identity.append(cast);
+        }
         const stamps = document.createElement("div");
         stamps.className = "stamps";
         stamps.append(badge(row));
-        identity.append(title, year, stamps);
-        head.append(rank, identity);
+        identity.append(stamps);
+        head.append(posterFrame(film), rank, identity);
         if (row.status === "ranked" && typeof row.display === "number") {
           head.append(scoreMark(row.display));
         }
@@ -597,6 +748,7 @@
     document.querySelectorAll('input[name="catalog"]').forEach((input) => {
       input.addEventListener("change", () => {
         refreshFilmOptions();
+        renderPicker();
       });
     });
 
@@ -648,7 +800,12 @@
 
     Promise.all([loadCatalog("synthetic"), loadCatalog("seed")]).then(() => {
       document.querySelector("#seed-demo").click();
+      renderPicker();
     }).catch((error) => {
+      const loading = document.querySelector("#loading");
+      if (loading) {
+        loading.textContent = "The program could not be loaded. The local list is still here if the page recovers.";
+      }
       showError(error.message);
     });
   </script>

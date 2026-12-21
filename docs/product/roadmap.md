@@ -6,7 +6,7 @@ Development follows the order in [project status](status.md). A later version is
 
 Updated 7 December 2026. This is the order for the next runs. V1.1 and V1.2 stay out of implementation.
 
-1. **CM-005 owner review of the seed drafts.** Draft levels, medium confidence, and short original rationales are in the seed for all 26 films. The owner reviews them. Leave accepted values reviewed, and revise the rubric version where there is disagreement. Until that review, the demo may preview the drafts only with a pending-review label. The default rank still withholds them.
+1. **CM-005 owner review of the seed drafts.** Draft levels are in the seed. The owner reviews them. TMDB may supply posters and credits for display; it does not change a score.
 2. **CM-004 Recommendation trust checks.** Reject an unknown title, a broken constraint, and malformed output in a way the caller can see.
 3. **CM-008 Movie discovery.** Browse the local catalog without running a mix.
 4. **CM-009 Movie details.** Show the title, year, trait levels, review status, and confidence.

@@ -4,7 +4,7 @@ Updated: 7 December 2026.
 
 ## Phase
 
-DAT-93 is accepted. CM-003 explanations are implemented on the local demo and waiting for a separate acceptance review. The CM-005 seed catalog and the scoring function are also waiting for their own acceptance reviews. [DAT-77](https://linear.app/data-leakage-project/issue/DAT-77/cm-001-implement-the-deterministic-scoring-function) was not closed by the mixer pass. [DAT-78](https://linear.app/data-leakage-project/issue/DAT-78/cm-005-attribute-rubric-and-20-30-film-seed) stays open until the product owner drafts trait levels.
+DAT-93 and DAT-80 are accepted. TMDB display metadata is the current slice: posters and credits for the local demo, with ranking still on project trait scores. The owner still reviews the draft annotations ([DAT-78](https://linear.app/data-leakage-project/issue/DAT-78/cm-005-attribute-rubric-and-20-30-film-seed)). The CM-005 seed catalog and the scoring function are also waiting for their own acceptance reviews. [DAT-77](https://linear.app/data-leakage-project/issue/DAT-77/cm-001-implement-the-deterministic-scoring-function) was not closed by the mixer pass. [DAT-78](https://linear.app/data-leakage-project/issue/DAT-78/cm-005-attribute-rubric-and-20-30-film-seed) stays open until the product owner drafts trait levels.
 
 ## Done
 

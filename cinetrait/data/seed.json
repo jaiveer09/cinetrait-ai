@@ -96,7 +96,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 961
     },
     {
       "id": "modern-times",
@@ -193,7 +194,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 3082
     },
     {
       "id": "the-wizard-of-oz",
@@ -290,7 +292,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 630
     },
     {
       "id": "citizen-kane",
@@ -387,7 +390,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 15
     },
     {
       "id": "casablanca",
@@ -484,7 +488,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 289
     },
     {
       "id": "the-third-man",
@@ -581,7 +586,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 1092
     },
     {
       "id": "all-about-eve",
@@ -678,7 +684,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 705
     },
     {
       "id": "sunset-boulevard",
@@ -775,7 +782,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 599
     },
     {
       "id": "singin-in-the-rain",
@@ -872,7 +880,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 872
     },
     {
       "id": "rear-window",
@@ -969,7 +978,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 567
     },
     {
       "id": "12-angry-men",
@@ -1066,7 +1076,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 389
     },
     {
       "id": "vertigo",
@@ -1163,7 +1174,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 426
     },
     {
       "id": "north-by-northwest",
@@ -1260,7 +1272,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 213
     },
     {
       "id": "some-like-it-hot",
@@ -1357,7 +1370,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 239
     },
     {
       "id": "psycho",
@@ -1454,7 +1468,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 539
     },
     {
       "id": "the-apartment",
@@ -1551,7 +1566,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 284
     },
     {
       "id": "lawrence-of-arabia",
@@ -1648,7 +1664,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 947
     },
     {
       "id": "dr-strangelove",
@@ -1745,7 +1762,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 935
     },
     {
       "id": "the-sound-of-music",
@@ -1842,7 +1860,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 15121
     },
     {
       "id": "2001-a-space-odyssey",
@@ -1939,7 +1958,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 62
     },
     {
       "id": "the-godfather",
@@ -2036,7 +2056,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 238
     },
     {
       "id": "chinatown",
@@ -2133,7 +2154,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 829
     },
     {
       "id": "the-godfather-part-ii",
@@ -2230,7 +2252,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 240
     },
     {
       "id": "moonlight",
@@ -2327,7 +2350,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 376867
     },
     {
       "id": "get-out",
@@ -2424,7 +2448,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 419430
     },
     {
       "id": "lady-bird",
@@ -2521,7 +2546,8 @@
           "method": "llm-assisted",
           "rubric_version": "0.1"
         }
-      ]
+      ],
+      "tmdb_id": 391713
     }
   ]
 }

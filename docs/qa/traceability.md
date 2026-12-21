@@ -17,7 +17,7 @@ A separate agent pass on 7 December 2026 reran that command against commit `f2dd
 | CM-001 | ADR-0003 | `tests/test_scoring.py::test_half_percentages_round_away_from_zero` | Run; acceptance review open |
 | CM-001 | Scoring spec, caller-supplied catalog flag | `tests/test_scoring.py::test_title_outside_the_catalog_is_not_ranked` | Run; acceptance review open |
 | CM-003 | PRD | `tests/test_mixer.py::test_ranked_explanation_cites_stored_levels_and_sums_to_raw` | Run 8 December 2026; acceptance review open |
-| CM-004 | PRD | Unknown title is rejected by the trust engine | Not written |
+| CM-004 | PRD | Unknown title is rejected by the trust engine | Not written. Deferred while TMDB display metadata is the current slice. |
 | CM-005 | ADR-0002, ADR-0005 | `tests/test_seed_catalog.py::test_level_outside_0_through_5_is_rejected` | Run 7 December 2026; acceptance review open |
 | CM-005 | ADR-0002, ADR-0005 | `tests/test_seed_catalog.py::test_default_seed_identity_is_titles_and_years_only` | Run 7 December 2026; acceptance review open |
 | CM-005 | ADR-0002 | `tests/test_seed_catalog.py::test_default_seed_file_has_no_third_party_text` | Run 7 December 2026; acceptance review open |
@@ -53,6 +53,12 @@ A manual page pass on 7 December 2026 opened http://127.0.0.1:8765/ . Fixture Ha
 A separate agent pass the same day reran `.venv/bin/python -m pytest -q` and observed 67 passed. It found no defects and did not repeat the browser pass. That pass is not human acceptance and does not close DAT-93.
 
 CM-003 explanation tests ran on 8 December 2026 in `.venv/bin/python -m pytest -q` with Python 3.12.3 and pytest 9.2.0. Result: 72 passed. This run is not an acceptance review.
+
+TMDB display tests ran on 10 December 2026 in the same command. Result: 80 passed. HTTP calls are mocked. This run is not an acceptance review.
+
+| Feature | Decision | Test | Status |
+| --- | --- | --- | --- |
+| TMDB display | ADR-0003 display record | `tests/test_tmdb.py` | Run 10 December 2026; acceptance review open |
 
 | Feature | Decision | Test | Status |
 | --- | --- | --- | --- |
